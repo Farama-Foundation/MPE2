@@ -4,7 +4,7 @@ firstpage:
 lastpage:
 ---
 
-```{project-logo} _static/img/mpe2-text.png
+```{project-logo} _static/img/mpe2-text-transparent.png
 :alt: MPE2 Logo
 :class: farama-black-logo-invert
 ```
