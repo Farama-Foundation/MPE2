@@ -292,6 +292,37 @@
             
             <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h1>
+<section id="release-v1-2-0">
+<h2>MPE2 v1.2.0<a class="headerlink" href="#release-v1-2-0" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2026-11-24 - <a class="reference external" href="https://github.com/Farama-Foundation/MPE2/releases/tag/v1.2.0">GitHub</a> - <a class="reference external" href="https://pypi.org/project/mpe2/v1.2.0/">PyPI</a></em></p>
+<h1>Multi Particle Environments 2 (MPE2) v1.2.0 Release Notes</h1>
+<p>This release adds support for new PettingZoo make and more options for partial-observability variants of existing environments.</p>
+<h2>Core changes</h2>
+<ul>
+<li>Add configurable radius and k-NN partial observability by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5190341240" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/71" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/71/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/71">#71</a></li>
+<li>Support PettingZoo make for all MPE2 environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6592302747" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/83" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/83/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/83">#83</a></li>
+</ul>
+<h2>Bug fixes</h2>
+<ul>
+<li>Terminate episodes that succeed on their last cycle by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/salma2vec/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/salma2vec">@salma2vec</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6011105006" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/78" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/78/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/78">#78</a></li>
+</ul>
+<h2>CI/CD</h2>
+<ul>
+<li>Drop official Python 3.10 support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773529313" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/76" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/76/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/76">#76</a></li>
+<li>Add native Windows x86_64 and ARM64 CI tests by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mwydmuch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mwydmuch">@mwydmuch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6589903031" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/81" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/81/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/81">#81</a></li>
+</ul>
+<h2>Documentation updates</h2>
+<ul>
+<li>Use page-relative env_icon paths by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5704644856" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/75" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/75/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/75">#75</a></li>
+<li>Use SVG favicon so it stays sharp on high-DPI screens by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6535407765" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/79" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/79/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/79">#79</a></li>
+<li>Fix homepage logo visibility in dark mode by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6538829394" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/80" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/80/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/80">#80</a></li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773529313" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/76" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/76/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/76">#76</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/salma2vec/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/salma2vec">@salma2vec</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6011105006" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MPE2/issues/78" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MPE2/pull/78/hovercard" href="https://github.com/Farama-Foundation/MPE2/pull/78">#78</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MPE2/compare/v1.1.1...v1.2.0"><tt>v1.1.1...v1.2.0</tt></a></p></section>
 <section id="release-v1-1-1">
 <h2>MPE2 v1.1.1<a class="headerlink" href="#release-v1-1-1" title="Link to this heading">¶</a></h2>
 <p><em>Released on 2026-09-11 - <a class="reference external" href="https://github.com/Farama-Foundation/MPE2/releases/tag/v1.1.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/mpe2/v1.1.1/">PyPI</a></em></p>
@@ -451,6 +482,7 @@ simple_tag: Preys are slower at the start and start to increase velocity, simila
             <div class="toc-tree">
               <ul>
 <li><a class="reference internal" href="#">Release Notes</a><ul>
+<li><a class="reference internal" href="#release-v1-2-0">MPE2 v1.2.0</a></li>
 <li><a class="reference internal" href="#release-v1-1-1">MPE2 v1.1.1</a></li>
 <li><a class="reference internal" href="#release-v1-1-0">MPE2 v1.1.0: Mature Farama Release</a></li>
 <li><a class="reference internal" href="#release-v1-0-0">MPE2 v1.0.0 </a></li>
