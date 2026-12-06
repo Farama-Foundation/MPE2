@@ -1,0 +1,36 @@
+# MPE2
+
+> Multi Particle Environments 2 (MPE2) is a collection of multi-agent environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks. The environments use the PettingZoo API. MPE2 is the maintained successor of the MPE environments that were previously part of PettingZoo (`pettingzoo.mpe`).
+
+Key points for using MPE2:
+
+- Install with `pip install mpe2`.
+- Environments are imported from `mpe2` with a version suffix: `simple_v3`, `simple_adversary_v3`, `simple_crypto_v3`, `simple_formation_v2`, `simple_line_v2`, `simple_push_v3`, `simple_reference_v3`, `simple_speaker_listener_v4`, `simple_spread_v4`, `simple_tag_v4`, `simple_world_comm_v3` and `collect_treasure_v1`.
+- Create an AEC environment with `.env()` or a Parallel environment with `.parallel_env()`, e.g., `from mpe2 import simple_spread_v4; env = simple_spread_v4.parallel_env(N=3, max_cycles=25, continuous_actions=False, render_mode="human")`.
+- Actions are discrete by default (move in the four cardinal directions, do nothing, and communicate where supported); pass `continuous_actions=True` for continuous actions. Episodes end after `max_cycles` steps (25 by default).
+
+Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://mpe2.farama.org/mpe2.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://mpe2.farama.org/main/` and `https://mpe2.farama.org/v<version>/`.
+
+## Introduction
+
+- [MPE2](https://mpe2.farama.org/mpe2.md): Overview of the environments: adversarial and cooperative environments, landmarks, visibility, communication, termination, observation and action spaces, partial observability and rendering
+
+## Environments
+
+- [Simple](https://mpe2.farama.org/environments/simple.md): A single agent moves to a landmark; intended for debugging
+- [Simple Adversary](https://mpe2.farama.org/environments/simple_adversary.md): Good agents must reach a target landmark while hiding it from an adversary
+- [Simple Crypto](https://mpe2.farama.org/environments/simple_crypto.md): Alice sends a private message to Bob over a public channel while Eve tries to reconstruct it
+- [Simple Formation](https://mpe2.farama.org/environments/simple_formation.md): Agents arrange themselves in a circle around a central landmark
+- [Simple Line](https://mpe2.farama.org/environments/simple_line.md): Agents arrange themselves in a line between two landmarks
+- [Simple Push](https://mpe2.farama.org/environments/simple_push.md): An adversary learns to push a good agent away from its goal landmark
+- [Simple Reference](https://mpe2.farama.org/environments/simple_reference.md): Two agents communicate each other's target landmarks
+- [Simple Speaker Listener](https://mpe2.farama.org/environments/simple_speaker_listener.md): A stationary speaker guides a listener to a landmark
+- [Simple Spread](https://mpe2.farama.org/environments/simple_spread.md): Agents cooperate to cover all landmarks while avoiding collisions
+- [Simple Tag](https://mpe2.farama.org/environments/simple_tag.md): Predator-prey, where slower adversaries chase faster good agents
+- [Simple World Comm](https://mpe2.farama.org/environments/simple_world_comm.md): Simple Tag with food, forests that hide agents and a leader adversary that communicates
+- [Collect Treasure](https://mpe2.farama.org/environments/collect_treasure.md): Collector agents pick up treasures and deliver them to the matching deposit agents
+
+## Optional
+
+- [Release notes](https://mpe2.farama.org/release_notes/index.md)
+- [Source code](https://github.com/Farama-Foundation/MPE2)
