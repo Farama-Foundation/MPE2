@@ -6,7 +6,11 @@
 
 <p align="center">
     <a href="https://mpe2.farama.org/" target = "_blank">
-    <img src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/readme-logo-grey.png" width="500px" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/mpe2-text-transparent-white.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/mpe2-text-transparent.png">
+      <img alt="MPE2" src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/docs/_static/img/mpe2-text-transparent.png" width="500px">
+    </picture>
 </a>
 
 <p align="center">
