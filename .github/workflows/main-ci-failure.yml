@@ -7,7 +7,6 @@ on:
       - "build-publish"
       - "Deploy Docs"
       - "Linux tests"
-      - "Windows tests"
     branches: [main]
     types: [completed]
 
