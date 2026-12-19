@@ -6,7 +6,6 @@ on:
     workflows:
       - "build-publish"
       - "Deploy Docs"
-      - "MacOS tests"
       - "Linux tests"
       - "Windows tests"
     branches: [main]
