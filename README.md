@@ -1,4 +1,4 @@
-[![Python](https://img.shields.io/pypi/pyversions/mpe2.svg)](https://badge.fury.io/py/mpe2)
+[![Python](https://img.shields.io/pypi/pyversions/mpe2.svg)](https://pypi.org/project/mpe2/)
 [![PyPI version](https://badge.fury.io/py/mpe2.svg)](https://badge.fury.io/py/mpe2)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
