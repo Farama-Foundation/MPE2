@@ -12,7 +12,7 @@ from pettingzoo.test.seed_test import parallel_seed_test, seed_test
 from pettingzoo.test.state_test import state_test
 
 from mpe2 import (
-    collect_treasure_v1,
+    collect_treasure_v2,
     simple_adversary_v3,
     simple_crypto_v3,
     simple_formation_v2,
@@ -27,7 +27,7 @@ from mpe2 import (
 )
 
 all_envs = [
-    collect_treasure_v1,
+    collect_treasure_v2,
     simple_adversary_v3,
     simple_crypto_v3,
     simple_formation_v2,
@@ -162,7 +162,7 @@ partial_obs_envs = [
     ],
     # Collect Treasure: typed agents/treasures remain aligned in compact PO.
     [
-        collect_treasure_v1,
+        collect_treasure_v2,
         dict(
             num_collectors=4,
             num_deposits=2,
@@ -207,17 +207,17 @@ partial_obs_envs = [
 ]
 
 parameterized_envs = [
-    [collect_treasure_v1, dict(max_cycles=50)],
+    [collect_treasure_v2, dict(max_cycles=50)],
     [
-        collect_treasure_v1,
+        collect_treasure_v2,
         dict(num_collectors=4, num_deposits=2, num_treasures=4, max_cycles=50),
     ],
     [
-        collect_treasure_v1,
+        collect_treasure_v2,
         dict(continuous_actions=True, max_cycles=50),
     ],
     [
-        collect_treasure_v1,
+        collect_treasure_v2,
         dict(
             num_collectors=3,
             num_deposits=1,

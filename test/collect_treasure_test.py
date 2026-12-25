@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from mpe2 import collect_treasure_v1
+from mpe2 import collect_treasure_v2
 from mpe2.collect_treasure.collect_treasure import Scenario
 
 
@@ -22,7 +22,7 @@ def scenario_world():
 
 @pytest.fixture
 def collect_treasure_env():
-    env = collect_treasure_v1.parallel_env(
+    env = collect_treasure_v2.parallel_env(
         num_collectors=1, num_deposits=1, num_treasures=1, max_cycles=5
     )
     env.reset(seed=123)
@@ -83,6 +83,42 @@ def test_delivery_reward_is_preserved_after_post_step(scenario_world) -> None:
     assert scenario._global_collecting_reward(world) == 0.0
     assert scenario._global_deposit_reward(world) == 5.0
     assert scenario._global_reward(world) == 5.0
+
+
+def _respawn_after_reset(seed: int):
+    env = collect_treasure_v2.parallel_env(
+        num_collectors=2, num_deposits=1, num_treasures=1, max_cycles=5
+    )
+    env.reset(seed=seed)
+    world = env.unwrapped.world
+    start = [agent.state.p_pos.copy() for agent in world.agents[:2]]
+    treasure = world.landmarks[0]
+    _set_position(world.agents[0], *treasure.state.p_pos)
+
+    env.step({agent: 0 for agent in env.agents})  # pickup
+    assert treasure.alive is False
+    env.step({agent: 0 for agent in env.agents})  # respawn
+    assert treasure.alive is True
+    respawn = (treasure.state.p_pos.copy(), treasure.type)
+    env.close()
+    return start, respawn
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_respawn_does_not_replay_reset_draws(seed: int) -> None:
+    start, (respawn_pos, _) = _respawn_after_reset(seed)
+
+    # A respawn that reused the reset's random numbers would land here.
+    replayed = 0.95 * np.array([start[0][1], start[1][0]])
+    assert not np.allclose(respawn_pos, replayed)
+
+
+def test_respawn_is_reproducible_with_seed() -> None:
+    _, (first_pos, first_type) = _respawn_after_reset(7)
+    _, (second_pos, second_type) = _respawn_after_reset(7)
+
+    np.testing.assert_array_equal(first_pos, second_pos)
+    assert first_type == second_type
 
 
 def test_event_rewards_are_returned_by_parallel_step(collect_treasure_env) -> None:

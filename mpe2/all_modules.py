@@ -1,5 +1,5 @@
 from mpe2 import (
-    collect_treasure_v1,
+    collect_treasure_v2,
     simple_adversary_v3,
     simple_crypto_v3,
     simple_formation_v2,
@@ -14,7 +14,7 @@ from mpe2 import (
 )
 
 mpe_environments = {
-    "mpe/collect_treasure_v1": collect_treasure_v1,
+    "mpe/collect_treasure_v2": collect_treasure_v2,
     "mpe/simple_v3": simple_v3,
     "mpe/simple_adversary_v3": simple_adversary_v3,
     "mpe/simple_crypto_v3": simple_crypto_v3,

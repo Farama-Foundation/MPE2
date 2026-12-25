@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from mpe2 import (
-    collect_treasure_v1,
+    collect_treasure_v2,
     simple_adversary_v3,
     simple_crypto_v3,
     simple_formation_v2,
@@ -199,7 +199,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            collect_treasure_v1,
+            collect_treasure_v2,
             {
                 "num_collectors": 4,
                 "num_deposits": 2,
@@ -244,7 +244,7 @@ def test_masked_mode_keeps_full_observation_shape(env_module, kwargs) -> None:
         simple_spread_v4,
         simple_tag_v4,
         simple_adversary_v3,
-        collect_treasure_v1,
+        collect_treasure_v2,
         simple_push_v3,
         simple_world_comm_v3,
     ],
