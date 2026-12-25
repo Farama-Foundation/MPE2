@@ -5,19 +5,22 @@
 [![License](https://img.shields.io/github/license/Farama-Foundation/MPE2)](https://github.com/Farama-Foundation/MPE2/blob/main/LICENSE)
 
 <p align="center">
-    <a href="https://mpe2.farama.org/" target = "_blank">
+  <a href="https://mpe2.farama.org/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/mpe2-text-transparent-white.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/mpe2-text-transparent.png">
       <img alt="MPE2" src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/docs/_static/img/mpe2-text-transparent.png" width="500px">
     </picture>
-</a>
+  </a>
+</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/docs/_static/img/mpe-simple-tag.gif" width=300 alt="GIF for MPE2 simple_tag environment">
 </p>
 
-Multi Particle Environments 2 (MPE2) are a set of communication-oriented environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
+MPE2 provides [PettingZoo](https://pettingzoo.farama.org/) environments for studying communication, cooperation, and competition. Agents move through a shared space, interact with landmarks, and, in some tasks, send messages to one another.
+
+[Documentation](https://mpe2.farama.org/) · [PyPI](https://pypi.org/project/mpe2/) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MPE2/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 These environments are originally from [OpenAI’s MPE codebase](https://github.com/openai/multiagent-particle-envs), with several minor fixes, mostly related to making the action space discrete by default, making the rewards consistent and cleaning up the observation space of certain environments. MPE2 additionally includes 3 new environments.
 
@@ -126,7 +129,7 @@ The action space is a continuous action space representing the movements and com
 
 Rendering displays the scene in a window that automatically grows if agents wander beyond its border. Communication is rendered at the bottom of the scene. The `render()` method also returns the pixel map of the rendered area.
 
-### Citation
+## Citation
 
 The MPE environments were originally described in the following work:
 
