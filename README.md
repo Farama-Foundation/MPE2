@@ -33,7 +33,7 @@ pip install mpe2
 
 ### Basic Example
 
-To launch a [Simple Push](/environments/simple_push/) environment with random agents:
+To launch a [Simple Push](https://mpe2.farama.org/environments/simple_push/) environment with random agents:
 
 ```{code-block} python
 
@@ -79,7 +79,7 @@ Collect Treasure, Simple Formation, Simple Line, Simple Reference, Simple Speake
 
 * **Visibility** determines which other agents and landmarks an agent can observe. Simple World Comm has forests that hide agents. The environments listed under Partial Observability also support distance-based filtering.
 
-* **Communication**: Some agents in some environments can broadcast a message as a part of its action (see action space for more details) which will be transmitted to each agent that is allowed to see that message. In Simple Crypto, this message is used to signal that Bob and Eve have reconstructed the message.
+* **Communication**: Some agents in some environments can broadcast a message as part of their actions (see action space for more details) which will be transmitted to each agent that is allowed to see that message. In Simple Crypto, this message is used to signal that Bob and Eve have reconstructed the message.
 
 * **Color** helps identify agents and landmarks in the rendered environment. Some observations also encode color, such as the goal and landmark colors seen by the good agent in Simple Push.
 
@@ -87,7 +87,7 @@ Collect Treasure, Simple Formation, Simple Line, Simple Reference, Simple Speake
 
 ### Termination
 
-The game terminates after the number of cycles specified by the `max_cycles` environment argument is executed. The default for all environments is 25 cycles, as in the original OpenAI source code.
+The episode is truncated when it reaches `max_cycles`. The default for all environments is 25 cycles, as in the original OpenAI source code.
 
 ### Observation Space
 
