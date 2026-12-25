@@ -10,7 +10,7 @@ lastpage:
 ```
 
 ```{project-heading}
-A set of communication-oriented environments
+Multi-agent environments for studying communication, cooperation, and competition.
 ```
 
 ```{figure} _static/img/mpe-simple-tag.gif
@@ -125,7 +125,8 @@ environments/collect_treasure
 :hidden:
 :caption: Development
 
-Github <https://github.com/Farama-Foundation/MPE2>
 release_notes/index
+GitHub <https://github.com/Farama-Foundation/MPE2>
 Contribute to the Docs <https://github.com/Farama-Foundation/MPE2/blob/main/docs/README.md>
+Farama Discord <https://discord.gg/PfR7a79FpQ>
 ```
