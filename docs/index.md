@@ -18,7 +18,7 @@ A set of communication-oriented environments
    :width: 300
 ```
 
-Multi Particle Environments 2 (MPE2) is collection of environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
+Multi Particle Environments 2 (MPE2) is a collection of environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
 
 These environments are originally from [OpenAI’s MPE codebase](https://github.com/openai/multiagent-particle-envs), with several minor fixes, mostly related to making the action space discrete by default, making the rewards consistent and cleaning up the observation space of certain environments. MPE2 additionally includes 3 new environments.
 
@@ -33,7 +33,7 @@ pip install mpe2
 
 ## Example
 
-To launch a [Simple Push](/environments/simple_push/) environment with random agents:
+To launch a {doc}`Simple Push <environments/simple_push>` environment with random agents:
 
 ```{code-block} python
 
