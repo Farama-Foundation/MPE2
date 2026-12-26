@@ -551,7 +551,7 @@
 support optional observation filters. Set <code class="docutils literal notranslate"><span class="pre">radius</span></code> to a positive finite distance to include entities
 at or within that Euclidean distance. Then <code class="docutils literal notranslate"><span class="pre">num_agent_neighbors</span></code> and <code class="docutils literal notranslate"><span class="pre">num_landmark_neighbors</span></code>
 can each limit the visible count to a positive integer. All three default to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
-<p>For example, <code class="docutils literal notranslate"><span class="pre">simple_spread_v4.env(radius=0.75,</span> <span class="pre">num_agent_neighbors=2,</span> <span class="pre">knn_mode=&quot;masked&quot;)</span></code>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">pettingzoo.make(&quot;aec&quot;,</span> <span class="pre">&quot;mpe/simple_spread-v4&quot;,</span> <span class="pre">radius=0.75,</span> <span class="pre">num_agent_neighbors=2,</span> <span class="pre">knn_mode=&quot;masked&quot;)</span></code>
 shows each agent up to two other agents within 0.75 units and every landmark in that radius.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;compact&quot;</span></code> (default) packs each filtered group nearest-first and zero-pads unused slots.

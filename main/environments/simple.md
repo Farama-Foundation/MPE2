@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             | `from mpe2 import simple_v3`    |
+| Environment ID     | `mpe/simple-v3`                 |
 |--------------------|---------------------------------|
 | Actions            | Discrete/Continuous             |
 | Parallel API       | Yes                             |
@@ -25,7 +25,16 @@ Observation space: `[self_vel, landmark_rel_position]`
 ## Arguments
 
 ```python
-simple_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple-v3",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -36,6 +45,7 @@ simple_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
 
 ## API
 
-### *class* mpe2.simple.simple.env(\*\*kwargs: Any)
-
-### *class* mpe2.simple.simple.raw_env(max_cycles: int = 25, continuous_actions: bool = False, render_mode: str | None = None, dynamic_rescaling: bool = True, benchmark_data: bool = False)
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

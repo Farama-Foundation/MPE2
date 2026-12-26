@@ -6,7 +6,7 @@ This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 env
 
 The task is adapted from the <a href='https://github.com/sumitsk/marl_transfer/tree/master/mape/multiagent/scenarios'>”Learning Transferable Cooperative Behavior in Multi-Agent Teams”</a> work.
 
-| Import             | `from mpe2 import simple_line_v2`   |
+| Environment ID     | `mpe/simple_line-v2`                |
 |--------------------|-------------------------------------|
 | Actions            | Discrete/Continuous                 |
 | Parallel API       | Yes                                 |
@@ -31,7 +31,18 @@ Agent action space: `[no_action, move_left, move_right, move_down, move_up]`
 ## Arguments
 
 ```python
-simple_line_v2.env(N=4, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, terminate_on_success=False)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_line-v2",
+    N=4,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    terminate_on_success=False,
+)
 ```
 
 `N`: number of agents
@@ -53,6 +64,7 @@ With `terminate_on_success=False`, the time-limit behavior is unchanged.
 
 ## API
 
-### *class* mpe2.simple_line.simple_line.env(\*\*kwargs: Any)
-
-### *class* mpe2.simple_line.simple_line.raw_env(N: int = 4, max_cycles: int = 25, continuous_actions: bool = False, render_mode: str | None = None, dynamic_rescaling: bool = True, benchmark_data: bool = False, terminate_on_success: bool = False)
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

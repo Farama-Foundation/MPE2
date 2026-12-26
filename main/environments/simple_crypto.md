@@ -4,19 +4,19 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             | `from mpe2 import simple_crypto_v3`   |
-|--------------------|---------------------------------------|
-| Actions            | Discrete/Continuous                   |
-| Parallel API       | Yes                                   |
-| Manual Control     | No                                    |
-| Agents             | `agents= [eve_0, bob_0, alice_0]`     |
-| Agent Count        | 3                                     |
-| Action Shape       | (4)                                   |
-| Action Values      | Discrete(4)/Box(0.0, 1.0, (4))        |
-| Observation Shape  | (4),(8)                               |
-| Observation Values | (-inf,inf)                            |
-| State Shape        | (20,)                                 |
-| State Values       | (-inf,inf)                            |
+| Environment ID     | `mpe/simple_crypto-v3`            |
+|--------------------|-----------------------------------|
+| Actions            | Discrete/Continuous               |
+| Parallel API       | Yes                               |
+| Manual Control     | No                                |
+| Agents             | `agents= [eve_0, bob_0, alice_0]` |
+| Agent Count        | 3                                 |
+| Action Shape       | (4)                               |
+| Action Values      | Discrete(4)/Box(0.0, 1.0, (4))    |
+| Observation Shape  | (4),(8)                           |
+| Observation Values | (-inf,inf)                        |
+| State Shape        | (20,)                             |
+| State Values       | (-inf,inf)                        |
 
 In this environment, there are 2 good agents (Alice and Bob) and 1 adversary (Eve). Alice must sent a private 1 bit message to Bob over a public channel. Alice and Bob are rewarded +2 if Bob reconstructs the message, but are rewarded -2 if Eve reconstruct the message (that adds to 0 if both teams
 reconstruct the bit). Eve is rewarded -2 based if it cannot reconstruct the signal, zero if it can. Alice and Bob have a private key (randomly generated at beginning of each episode) which they must learn to use to encrypt the message.
@@ -38,7 +38,16 @@ For Bob and Eve, their communication is checked to be the 1 bit of information t
 ## Arguments
 
 ```python
-simple_crypto_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_crypto-v3",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -49,6 +58,7 @@ simple_crypto_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=
 
 ## API
 
-### *class* mpe2.simple_crypto.simple_crypto.env(\*\*kwargs: Any)
-
-### *class* mpe2.simple_crypto.simple_crypto.raw_env(max_cycles: int = 25, continuous_actions: bool = False, render_mode: str | None = None, dynamic_rescaling: bool = True, benchmark_data: bool = False)
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

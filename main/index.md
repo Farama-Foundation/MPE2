@@ -17,9 +17,10 @@ pip install mpe2
 To launch a [Simple Push](environments/simple_push.md) environment with random agents:
 
 ```python
-from mpe2 import simple_push_v3
+import mpe2
+import pettingzoo
 
-env = simple_push_v3.env(render_mode="human")
+env = pettingzoo.make("aec", "mpe/simple_push-v3", render_mode="human")
 env.reset(seed=42)
 
 for agent in env.agent_iter():
@@ -36,15 +37,17 @@ for agent in env.agent_iter():
 env.close()
 ```
 
-With PettingZoo 1.27 or later, import `mpe2` to register its environments, then
-choose the AEC or Parallel API when calling `make`.
+MPE2 requires PettingZoo 1.27 or later. Import `mpe2` to register all 12
+environments. Replace versioned module imports and direct constructors with
+`pettingzoo.make`. Choose `"aec"` for one agent at a time or `"parallel"`
+for simultaneous actions. Pass the same environment options by keyword.
 
 ```python
 import mpe2
-from pettingzoo import make
+import pettingzoo
 
-env = make("aec", "mpe/simple_push-v3", max_cycles=50)
-parallel_env = make("parallel", "mpe/simple_push-v3", max_cycles=50)
+env = pettingzoo.make("aec", "mpe/simple_push-v3", max_cycles=50)
+parallel_env = pettingzoo.make("parallel", "mpe/simple_push-v3", max_cycles=50)
 ```
 
 # Citation

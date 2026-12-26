@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             | `from mpe2 import simple_tag_v4`                           |
+| Environment ID     | `mpe/simple_tag-v4`                                        |
 |--------------------|------------------------------------------------------------|
 | Actions            | Discrete/Continuous                                        |
 | Parallel API       | Yes                                                        |
@@ -39,7 +39,24 @@ Agent and adversary action space: `[no_action, move_left, move_right, move_down,
 ## Arguments
 
 ```python
-simple_tag_v4.env(num_good=1, num_adversaries=3, num_obstacles=2, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, curriculum=False, num_agent_neighbors=None, num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_tag-v4",
+    num_good=1,
+    num_adversaries=3,
+    num_obstacles=2,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    curriculum=False,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 `num_good`:  number of good agents
@@ -101,18 +118,21 @@ With `terminate_on_success=False`, the time-limit behavior is unchanged.
 
 ## API
 
-### *class* mpe2.simple_tag.simple_tag.env(\*\*kwargs: Any)
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.
 
-### *class* mpe2.simple_tag.simple_tag.raw_env(num_good: int = 1, num_adversaries: int = 3, num_obstacles: int = 2, max_cycles: int = 25, continuous_actions: bool = False, render_mode: str | None = None, dynamic_rescaling: bool = True, benchmark_data: bool = False, curriculum: bool = False, terminate_on_success: bool = False, num_agent_neighbors: int | None = None, num_landmark_neighbors: int | None = None, radius: float | None = None, knn_mode: Literal['compact', 'masked'] = 'compact')
+The curriculum methods are available on `env.unwrapped`.
 
-#### advance_curriculum() → None
-
-Advance to the next curriculum stage. Takes effect on the next env.reset().
-
-#### *property* curriculum_stage *: int*
+#### \_RawEnv.curriculum_stage
 
 Current curriculum stage (0-indexed). Only meaningful when curriculum=True.
 
-#### set_curriculum_stage(stage: int) → None
+#### \_RawEnv.advance_curriculum() → None
+
+Advance to the next curriculum stage. Takes effect on the next env.reset().
+
+#### \_RawEnv.set_curriculum_stage(stage: int) → None
 
 Jump to a specific curriculum stage (0-indexed, clamped to valid range). Takes effect on the next env.reset().

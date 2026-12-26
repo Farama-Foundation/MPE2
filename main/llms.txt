@@ -5,8 +5,8 @@
 Key points for using MPE2:
 
 - Install with `pip install mpe2`.
-- Environments are imported from `mpe2` with a version suffix: `simple_v3`, `simple_adversary_v3`, `simple_crypto_v3`, `simple_formation_v2`, `simple_line_v2`, `simple_push_v3`, `simple_reference_v3`, `simple_speaker_listener_v4`, `simple_spread_v4`, `simple_tag_v4`, `simple_world_comm_v3` and `collect_treasure_v1`.
-- Create an AEC environment with `.env()` or a Parallel environment with `.parallel_env()`, e.g., `from mpe2 import simple_spread_v4; env = simple_spread_v4.parallel_env(N=3, max_cycles=25, continuous_actions=False, render_mode="human")`.
+- Import `mpe2` to register the environments with PettingZoo 1.27 or later. Environment IDs include `mpe/collect_treasure-v1`, `mpe/simple-v3`, `mpe/simple_adversary-v3`, `mpe/simple_crypto-v3`, `mpe/simple_formation-v2`, `mpe/simple_line-v2`, `mpe/simple_push-v3`, `mpe/simple_reference-v3`, `mpe/simple_speaker_listener-v4`, `mpe/simple_spread-v4`, `mpe/simple_tag-v4`, `mpe/simple_world_comm-v3`.
+- Import `pettingzoo` and call `pettingzoo.make("parallel", "mpe/simple_spread-v4", N=3, max_cycles=25)`. Use `"aec"` for one agent at a time.
 - Actions are discrete by default (move in the four cardinal directions, do nothing, and communicate where supported); pass `continuous_actions=True` for continuous actions. Episodes end after `max_cycles` steps (25 by default).
 
 Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://mpe2.farama.org/mpe2.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://mpe2.farama.org/main/` and `https://mpe2.farama.org/v<version>/`.

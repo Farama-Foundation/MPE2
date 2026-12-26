@@ -4,17 +4,17 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             | `from mpe2 import simple_formation_v2`   |
-|--------------------|------------------------------------------|
-| Actions            | Discrete/Continuous                      |
-| Parallel API       | Yes                                      |
-| Manual Control     | No                                       |
-| Agents             | `agents= [agent_0, ..., agent_N-1]`      |
-| Agent  Count       | N                                        |
-| Action Shape       | (5)                                      |
-| Action Values      | Discrete(5)/Box(0.0, 1.0, (5))           |
-| Observation Shape  | (6)                                      |
-| Observation Values | (-inf, inf)                              |
+| Environment ID     | `mpe/simple_formation-v2`           |
+|--------------------|-------------------------------------|
+| Actions            | Discrete/Continuous                 |
+| Parallel API       | Yes                                 |
+| Manual Control     | No                                  |
+| Agents             | `agents= [agent_0, ..., agent_N-1]` |
+| Agent  Count       | N                                   |
+| Action Shape       | (5)                                 |
+| Action Values      | Discrete(5)/Box(0.0, 1.0, (5))      |
+| Observation Shape  | (6)                                 |
+| Observation Values | (-inf, inf)                         |
 
 N agents must arrange themselves in a circle of radius 0.5 around a central landmark.
 At each step the ideal circular positions are anchored to the agent with the smallest
@@ -29,7 +29,18 @@ Agent action space: `[no_action, move_left, move_right, move_down, move_up]`
 ## Arguments
 
 ```python
-simple_formation_v2.env(N=4, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, terminate_on_success=False)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_formation-v2",
+    N=4,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    terminate_on_success=False,
+)
 ```
 
 `N`: number of agents
@@ -51,6 +62,7 @@ With `terminate_on_success=False`, the time-limit behavior is unchanged.
 
 ## API
 
-### *class* mpe2.simple_formation.simple_formation.env(\*\*kwargs: Any)
-
-### *class* mpe2.simple_formation.simple_formation.raw_env(N: int = 4, max_cycles: int = 25, continuous_actions: bool = False, render_mode: str | None = None, dynamic_rescaling: bool = True, benchmark_data: bool = False, terminate_on_success: bool = False)
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.
