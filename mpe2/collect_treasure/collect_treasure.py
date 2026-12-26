@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import               | `from mpe2 import collect_treasure_v1`                                    |
+| Environment ID     | `mpe/collect_treasure-v1` |
 |----------------------|---------------------------------------------------------------------------|
 | Actions              | Discrete/Continuous                                                       |
 | Parallel API         | Yes                                                                       |
@@ -57,7 +57,12 @@ one-hot type. Masked mode uses world order for both groups.
 ### Arguments
 
 ``` python
-collect_treasure_v1.env(
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/collect_treasure-v1",
     num_collectors=6,
     num_deposits=2,
     num_treasures=6,
@@ -134,7 +139,7 @@ def _color_palette(n: int) -> list[np.ndarray]:
     return [c.copy() for c in _TYPE_COLORS[:n]]
 
 
-class raw_env(SimpleEnv, EzPickle):
+class _RawEnv(SimpleEnv, EzPickle):
     def __init__(
         self,
         num_collectors: int = 6,
@@ -268,8 +273,8 @@ class raw_env(SimpleEnv, EzPickle):
             # All agents in this environment are silent; no text to render.
 
 
-env = make_env(raw_env)
-parallel_env = parallel_wrapper_fn(env)
+_make_aec = make_env(_RawEnv)
+_make_parallel = parallel_wrapper_fn(_make_aec)
 
 
 class ExtendedAgent(Agent):

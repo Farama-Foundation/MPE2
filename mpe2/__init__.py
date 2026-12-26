@@ -1,23 +1,28 @@
-import pettingzoo
-
-_register = getattr(pettingzoo, "register", None)
-if _register is not None:
-    from mpe2.all_modules import mpe_environments
+from pettingzoo import register as _register
 
 __version__ = "1.2.0"
 
 
-def register_mpe2_envs() -> None:
-    """Register the MPE environments on PettingZoo versions that provide a registry."""
-    if _register is None:
-        return
+# PettingZoo loads the simulation code only when the environment is created.
+for _name, _version in (
+    ("collect_treasure", 1),
+    ("simple", 3),
+    ("simple_adversary", 3),
+    ("simple_crypto", 3),
+    ("simple_formation", 2),
+    ("simple_line", 2),
+    ("simple_push", 3),
+    ("simple_reference", 3),
+    ("simple_speaker_listener", 4),
+    ("simple_spread", 4),
+    ("simple_tag", 4),
+    ("simple_world_comm", 3),
+):
+    _env_id = f"mpe/{_name}-v{_version}"
+    _module = f"mpe2.{_name}.{_name}"
+    _register("aec", _env_id, entry_point=f"{_module}:_make_aec")
+    _register("parallel", _env_id, entry_point=f"{_module}:_make_parallel")
 
-    for env_id, module in mpe_environments.items():
-        _register("aec", env_id, module.env)
-        _register("parallel", env_id, module.parallel_env)
-
-
-register_mpe2_envs()
 
 try:
     import sys

@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_adversary.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |      `from mpe2 import simple_adversary_v3`      |
+| Environment ID     | `mpe/simple_adversary-v3` |
 |--------------------|--------------------------------------------------|
 | Actions            | Discrete/Continuous                              |
 | Parallel API       | Yes                                              |
@@ -43,7 +43,21 @@ Adversary action space: `[no_action, move_left, move_right, move_down, move_up]`
 ### Arguments
 
 ``` python
-simple_adversary_v3.env(N=2, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, num_agent_neighbors=None, num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_adversary-v3",
+    N=2,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 `N`:  number of good agents and landmarks
@@ -86,10 +100,8 @@ visible entities in nearest-first slots and pads unused slots. ``"masked"`` reta
 observation's stable entity slots and size, replacing unobserved entities with zeros.
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.simple_adversary.simple_adversary
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

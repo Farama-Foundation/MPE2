@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_world_comm.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |                       `from mpe2 import simple_world_comm_v3`                       |
+| Environment ID     | `mpe/simple_world_comm-v3` |
 |--------------------|-------------------------------------------------------------------------------------|
 | Actions            | Discrete/Continuous                                                                 |
 | Parallel API       | Yes                                                                                 |
@@ -64,10 +64,25 @@ Adversary leader continuous action space: `[no_action, move_left, move_right, mo
 ### Arguments
 
 ``` python
-simple_world_comm_v3.env(num_good=2, num_adversaries=4, num_obstacles=1,
-                num_food=2, max_cycles=25, num_forests=2, continuous_actions=False,
-                dynamic_rescaling=True, num_agent_neighbors=None,
-                num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_world_comm-v3",
+    num_good=2,
+    num_adversaries=4,
+    num_obstacles=1,
+    num_food=2,
+    max_cycles=25,
+    num_forests=2,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 `num_good`:  number of good agents
@@ -98,10 +113,8 @@ color/type features and agent role features; ``"masked"`` preserves stable full 
 zeros entities hidden by range, k, or forest occlusion. Adversaries receive the leader's communication at any distance.
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.simple_world_comm.simple_world_comm
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

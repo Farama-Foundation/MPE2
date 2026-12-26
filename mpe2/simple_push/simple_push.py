@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |      `from mpe2 import simple_push_v3`      |
+| Environment ID     | `mpe/simple_push-v3` |
 |--------------------|---------------------------------------------|
 | Actions            | Discrete/Continuous                         |
 | Parallel API       | Yes                                         |
@@ -33,7 +33,20 @@ Adversary action space: `[no_action, move_left, move_right, move_down, move_up]`
 ### Arguments
 
 ``` python
-simple_push_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True, num_agent_neighbors=None, num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_push-v3",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -69,7 +82,7 @@ from mpe2._mpe_utils.scenario import BaseScenario
 from mpe2._mpe_utils.simple_env import SimpleEnv, make_env
 
 
-class raw_env(SimpleEnv, EzPickle):
+class _RawEnv(SimpleEnv, EzPickle):
     def __init__(
         self,
         max_cycles: int = 25,
@@ -120,8 +133,8 @@ class raw_env(SimpleEnv, EzPickle):
         self.metadata["name"] = "simple_push_v3"
 
 
-env = make_env(raw_env)
-parallel_env = parallel_wrapper_fn(env)
+_make_aec = make_env(_RawEnv)
+_make_parallel = parallel_wrapper_fn(_make_aec)
 
 
 class ExtendedLandmark(Landmark):
