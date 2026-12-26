@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |              `from mpe2 import simple_tag_v4`              |
+| Environment ID     | `mpe/simple_tag-v4` |
 |--------------------|------------------------------------------------------------|
 | Actions            | Discrete/Continuous                                        |
 | Parallel API       | Yes                                                        |
@@ -40,7 +40,24 @@ Agent and adversary action space: `[no_action, move_left, move_right, move_down,
 ### Arguments
 
 ``` python
-simple_tag_v4.env(num_good=1, num_adversaries=3, num_obstacles=2, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, curriculum=False, num_agent_neighbors=None, num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_tag-v4",
+    num_good=1,
+    num_adversaries=3,
+    num_obstacles=2,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    curriculum=False,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 
@@ -118,7 +135,7 @@ from mpe2._mpe_utils.scenario import BaseScenario
 from mpe2._mpe_utils.simple_env import SimpleEnv, make_env
 
 
-class raw_env(SimpleEnv, EzPickle):
+class _RawEnv(SimpleEnv, EzPickle):
     def __init__(
         self,
         num_good: int = 1,
@@ -194,8 +211,8 @@ class raw_env(SimpleEnv, EzPickle):
         self.scenario.set_curriculum_stage(stage)
 
 
-env = make_env(raw_env)
-parallel_env = parallel_wrapper_fn(env)
+_make_aec = make_env(_RawEnv)
+_make_parallel = parallel_wrapper_fn(_make_aec)
 
 
 class ExtendedAgent(Agent):

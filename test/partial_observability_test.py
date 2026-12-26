@@ -1,22 +1,10 @@
 from __future__ import annotations
 
 import numpy as np
+import pettingzoo
 import pytest
 
-from mpe2 import (
-    collect_treasure_v1,
-    simple_adversary_v3,
-    simple_crypto_v3,
-    simple_formation_v2,
-    simple_line_v2,
-    simple_push_v3,
-    simple_reference_v3,
-    simple_speaker_listener_v4,
-    simple_spread_v4,
-    simple_tag_v4,
-    simple_v3,
-    simple_world_comm_v3,
-)
+import mpe2  # noqa: F401 - register environments
 from mpe2._mpe_utils.core import Agent, Landmark
 from mpe2._mpe_utils.partial_observability import padded_relative_positions
 
@@ -90,7 +78,9 @@ def test_radius_filters_before_optional_knn_cap() -> None:
     ],
 )
 def test_world_comm_compact_distinguishes_stationary_agent_roles(kwargs) -> None:
-    env = simple_world_comm_v3.raw_env(
+    env = pettingzoo.make(
+        "aec",
+        "mpe/simple_world_comm-v3",
         num_good=2,
         num_adversaries=2,
         num_obstacles=0,
@@ -98,7 +88,7 @@ def test_world_comm_compact_distinguishes_stationary_agent_roles(kwargs) -> None
         num_forests=0,
         num_landmark_neighbors=1,
         **kwargs,
-    )
+    ).unwrapped
     try:
         env.reset(seed=0)
         observer = env.world.agents[2]
@@ -124,7 +114,9 @@ def test_world_comm_compact_distinguishes_stationary_agent_roles(kwargs) -> None
 
 
 def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
-    env = simple_world_comm_v3.raw_env(
+    env = pettingzoo.make(
+        "aec",
+        "mpe/simple_world_comm-v3",
         num_good=2,
         num_adversaries=3,
         num_obstacles=0,
@@ -133,7 +125,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
         num_agent_neighbors=5,
         num_landmark_neighbors=1,
         radius=0.5,
-    )
+    ).unwrapped
     try:
         env.reset(seed=0)
         observer, fellow_good = env.world.agents[3:]
@@ -170,10 +162,10 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
 
 
 @pytest.mark.parametrize(
-    ("env_module", "kwargs"),
+    ("env_id", "kwargs"),
     [
         (
-            simple_spread_v4,
+            "mpe/simple_spread-v4",
             {
                 "N": 4,
                 "num_agent_neighbors": 2,
@@ -181,7 +173,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            simple_tag_v4,
+            "mpe/simple_tag-v4",
             {
                 "num_good": 1,
                 "num_adversaries": 3,
@@ -191,7 +183,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            simple_adversary_v3,
+            "mpe/simple_adversary-v3",
             {
                 "N": 3,
                 "num_agent_neighbors": 2,
@@ -199,7 +191,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            collect_treasure_v1,
+            "mpe/collect_treasure-v1",
             {
                 "num_collectors": 4,
                 "num_deposits": 2,
@@ -209,22 +201,22 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            simple_push_v3,
+            "mpe/simple_push-v3",
             {"num_agent_neighbors": 1, "num_landmark_neighbors": 1},
         ),
         (
-            simple_world_comm_v3,
+            "mpe/simple_world_comm-v3",
             {"num_agent_neighbors": 3, "num_landmark_neighbors": 3},
         ),
     ],
 )
-def test_masked_mode_keeps_full_observation_shape(env_module, kwargs) -> None:
+def test_masked_mode_keeps_full_observation_shape(env_id, kwargs) -> None:
     full_kwargs = dict(kwargs)
     for key in ("num_agent_neighbors", "num_landmark_neighbors"):
         if key in full_kwargs:
             full_kwargs[key] = None
-    full_env = env_module.env(**full_kwargs)
-    masked_env = env_module.env(**kwargs, knn_mode="masked")
+    full_env = pettingzoo.make("aec", env_id, **full_kwargs)
+    masked_env = pettingzoo.make("aec", env_id, **kwargs, knn_mode="masked")
     full_env.reset(seed=0)
     masked_env.reset(seed=0)
 
@@ -239,18 +231,18 @@ def test_masked_mode_keeps_full_observation_shape(env_module, kwargs) -> None:
 
 
 @pytest.mark.parametrize(
-    "env_module",
+    "env_id",
     [
-        simple_spread_v4,
-        simple_tag_v4,
-        simple_adversary_v3,
-        collect_treasure_v1,
-        simple_push_v3,
-        simple_world_comm_v3,
+        "mpe/simple_spread-v4",
+        "mpe/simple_tag-v4",
+        "mpe/simple_adversary-v3",
+        "mpe/collect_treasure-v1",
+        "mpe/simple_push-v3",
+        "mpe/simple_world_comm-v3",
     ],
 )
-def test_radius_mode_has_fixed_declared_observation_shape(env_module) -> None:
-    env = env_module.env(radius=0.5)
+def test_radius_mode_has_fixed_declared_observation_shape(env_id) -> None:
+    env = pettingzoo.make("aec", env_id, radius=0.5)
     env.reset(seed=0)
 
     for agent in env.agents:
@@ -269,20 +261,20 @@ def test_radius_mode_has_fixed_declared_observation_shape(env_module) -> None:
 )
 def test_partial_observability_arguments_are_validated(kwargs) -> None:
     with pytest.raises(AssertionError):
-        simple_spread_v4.env(**kwargs)
+        pettingzoo.make("aec", "mpe/simple_spread-v4", **kwargs)
 
 
 @pytest.mark.parametrize(
-    "env_module",
+    "env_id",
     [
-        simple_v3,
-        simple_crypto_v3,
-        simple_formation_v2,
-        simple_line_v2,
-        simple_reference_v3,
-        simple_speaker_listener_v4,
+        "mpe/simple-v3",
+        "mpe/simple_crypto-v3",
+        "mpe/simple_formation-v2",
+        "mpe/simple_line-v2",
+        "mpe/simple_reference-v3",
+        "mpe/simple_speaker_listener-v4",
     ],
 )
-def test_landmark_only_or_nonspatial_environments_do_not_expose_po(env_module) -> None:
+def test_landmark_only_or_nonspatial_environments_do_not_expose_po(env_id) -> None:
     with pytest.raises(TypeError):
-        env_module.env(radius=0.5)
+        pettingzoo.make("aec", env_id, radius=0.5)

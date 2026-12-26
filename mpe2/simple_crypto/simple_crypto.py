@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |      `from mpe2 import simple_crypto_v3`      |
+| Environment ID     | `mpe/simple_crypto-v3` |
 |--------------------|-----------------------------------------------|
 | Actions            | Discrete/Continuous                           |
 | Parallel API       | Yes                                           |
@@ -40,7 +40,16 @@ For Bob and Eve, their communication is checked to be the 1 bit of information t
 ### Arguments
 
 ``` python
-simple_crypto_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_crypto-v3",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -69,7 +78,7 @@ adversary to goal. Adversary is rewarded for its distance to the goal.
 """
 
 
-class raw_env(SimpleEnv, EzPickle):
+class _RawEnv(SimpleEnv, EzPickle):
     def __init__(
         self,
         max_cycles: int = 25,
@@ -101,8 +110,8 @@ class raw_env(SimpleEnv, EzPickle):
         self.metadata["name"] = "simple_crypto_v3"
 
 
-env = make_env(raw_env)
-parallel_env = parallel_wrapper_fn(env)
+_make_aec = make_env(_RawEnv)
+_make_parallel = parallel_wrapper_fn(_make_aec)
 
 
 class ExtendedAgent(Agent):

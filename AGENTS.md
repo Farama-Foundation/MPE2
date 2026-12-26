@@ -5,26 +5,16 @@
 - `docs/` contains documentation source and scripts for generating environment docs.
 - `mpe2/_mpe_utils/` contains shared simulation primitives and environment base helpers.
 - `mpe2/<env_name>/<env_name>.py` contains the actual implementation for an environment family.
-- `mpe2/<env_id>.py` is the public versioned shim that re-exports `env`, `parallel_env`, and `raw_env` from the implementation folder.
-- `mpe2/all_modules.py` is the environment registry used for imports by id.
-- `mpe2/__init__.py` only defines package metadata (for example `__version__`).
+- `mpe2/__init__.py` registers both PettingZoo APIs with private string entry points.
 - `test/` contains tests code.
 
 ## How to add a new environment
 
-- Use a base environment directory name without version suffix (for example `simple_example`) and a module id with suffix (for example `simple_example_v1`).
+- Use a base environment directory name without version suffix (for example `simple_example`) and a versioned registry ID (for example `mpe/simple_example-v1`).
 - Put implementation logic in `mpe2/simple_example/simple_example.py`.
 - Keep the top of this file as a markdown-style module docstring: this is the source of environment docs.
-- Add a version shim `mpe2/simple_example_v1.py`:
-
-```python
-from mpe2.simple_example.simple_example import env, parallel_env, raw_env
-
-__all__ = ["env", "parallel_env", "raw_env"]
-```
-
-- Register the env in `mpe2/all_modules.py` by adding the import and a `mpe/<id>` entry to `mpe_environments`.
-- For additional variants, add additional shim files (for example `simple_example_v2.py`) and registry entries.
+- Keep the raw class private and expose only `_make_aec` and `_make_parallel` to the registry.
+- Add the name and version to `mpe2/__init__.py`. Use `pettingzoo.make("aec", "mpe/simple_example-v1")` or the corresponding `"parallel"` call in examples and tests.
 
 ## How to update docs when adding or updating envs
 
@@ -48,14 +38,14 @@ python docs/_scripts/gen_envs_display.py
 
 ## Naming and path rules to avoid mismatches
 
-- The registry id in `all_modules.py` uses the versioned name (for example `mpe/simple_example_v1`).
+- Use a hyphenated version in the registry ID (for example `mpe/simple_example-v1`).
 - The generated docs source file should be under `docs/environments/` and use the base name (for example `docs/environments/simple_example.md`).
 - The gif used in docs pages follows `mpe2/environments/mpe2_<base_name>.gif` in generated links.
 
 ## Running tests
 Run tests after every change to ensure nothing is broken:
 ```sh
-pytest -s tests
+pytest -s test
 ```
 
 ## Running pre-commit hooks

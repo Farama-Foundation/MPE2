@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_speaker_listener.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import               |      `from mpe2 import simple_speaker_listener_v4`      |
+| Environment ID     | `mpe/simple_speaker_listener-v4` |
 |----------------------|---------------------------------------------------------|
 | Actions              | Discrete/Continuous                                     |
 | Parallel API         | Yes                                                     |
@@ -41,7 +41,16 @@ Listener action space: `[no_action, move_left, move_right, move_down, move_up]`
 ### Arguments
 
 ``` python
-simple_speaker_listener_v4.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_speaker_listener-v4",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -51,10 +60,8 @@ simple_speaker_listener_v4.env(max_cycles=25, continuous_actions=False, dynamic_
 `dynamic_rescaling`: Whether to rescale the size of agents and landmarks based on the screen size
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.simple_speaker_listener.simple_speaker_listener
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.
