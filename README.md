@@ -1,8 +1,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/mpe2.svg)](https://pypi.org/project/mpe2/)
-[![PyPI version](https://badge.fury.io/py/mpe2.svg)](https://badge.fury.io/py/mpe2)
+[![PyPI version](https://img.shields.io/pypi/v/mpe2.svg)](https://pypi.org/project/mpe2/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Farama-Foundation/MPE2/linux-test.yml?branch=main&label=tests)](https://github.com/Farama-Foundation/MPE2/actions/workflows/linux-test.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![License](https://img.shields.io/github/license/Farama-Foundation/MPE2)](https://github.com/Farama-Foundation/MPE2/blob/main/LICENSE)
 
 <p align="center">
   <a href="https://mpe2.farama.org/">
@@ -20,7 +20,7 @@
 
 MPE2 provides [PettingZoo](https://pettingzoo.farama.org/) environments for studying communication, cooperation, and competition. Agents move through a shared space, interact with landmarks, and, in some tasks, send messages to one another.
 
-[Documentation](https://mpe2.farama.org/) · [PyPI](https://pypi.org/project/mpe2/) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MPE2/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
+[Documentation](https://mpe2.farama.org/) · [PyPI](https://pypi.org/project/mpe2/) · [License](https://github.com/Farama-Foundation/MPE2/blob/main/LICENSE) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MPE2/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 These environments are originally from [OpenAI’s MPE codebase](https://github.com/openai/multiagent-particle-envs), with several minor fixes, mostly related to making the action space discrete by default, making the rewards consistent and cleaning up the observation space of certain environments. MPE2 additionally includes 3 new environments.
 
