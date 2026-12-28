@@ -42,6 +42,10 @@ python docs/_scripts/gen_envs_display.py
 - The generated docs source file should be under `docs/environments/` and use the base name (for example `docs/environments/simple_example.md`).
 - The gif used in docs pages follows `mpe2/environments/mpe2_<base_name>.gif` in generated links.
 
+## GitHub Actions
+
+- Use version tags for external actions in `uses:`. Prefer floating tags such as `actions/checkout@v7` or `pypa/cibuildwheel@v4.3`. Use a full release tag when no floating tag is available. Avoid commit SHAs and branches.
+
 ## Running tests
 Run tests after every change to ensure nothing is broken:
 ```sh
