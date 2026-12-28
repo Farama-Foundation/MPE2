@@ -387,6 +387,37 @@ def test_seeded_render_is_deterministic():
         env_b.close()
 
 
+@pytest.mark.parametrize(
+    "env_id",
+    ["mpe/collect_treasure-v1", "mpe/simple_reference-v3", "mpe/simple_spread-v4"],
+)
+def test_step_does_not_modify_actions(env_id):
+    env = pettingzoo.make("parallel", env_id)
+    env.reset(seed=0)
+    actions = {agent: np.array(3) for agent in env.agents}
+
+    env.step(actions)
+
+    assert all(action == 3 for action in actions.values())
+    env.close()
+
+
+def test_reused_action_buffer():
+    def velocities(reuse):
+        env = pettingzoo.make("aec", "mpe/simple_spread-v4", continuous_actions=True)
+        env.reset(seed=0)
+        buffer = np.zeros(5, dtype=np.float32)
+        for direction in (2, 4, 1):
+            buffer[:] = 0
+            buffer[direction] = 1
+            env.step(buffer if reuse else buffer.copy())
+        result = [agent.state.p_vel for agent in env.unwrapped.world.agents]
+        env.close()
+        return np.array(result)
+
+    np.testing.assert_array_equal(velocities(reuse=True), velocities(reuse=False))
+
+
 @pytest.mark.parametrize(["env_id", "kwargs"], parameterized_envs)
 def test_module(env_id, kwargs):
     _env = pettingzoo.make("aec", env_id, **kwargs)
