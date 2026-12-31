@@ -93,14 +93,24 @@ if __name__ == "__main__":
         else:
             print(f"WARNING: Missing video for '{env_name}': {video_file}")
 
-        docs_text += f"""
+        docs_text += """
 ## API
+
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.
+"""
+        if env_name in {"simple_spread", "simple_tag"}:
+            docs_text += f"""
+The curriculum methods are available on `env.unwrapped`.
+
 ```{{eval-rst}}
 .. currentmodule:: mpe2.{env_name}.{env_name}
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
+.. autoattribute:: _RawEnv.curriculum_stage
+.. automethod:: _RawEnv.advance_curriculum
+.. automethod:: _RawEnv.set_curriculum_stage
 ```
 """
         docs_env_path = os.path.join(

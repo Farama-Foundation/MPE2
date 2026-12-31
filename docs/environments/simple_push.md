@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_push.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |      `from mpe2 import simple_push_v3`      |
+| Environment ID     | `mpe/simple_push-v3` |
 |--------------------|---------------------------------------------|
 | Actions            | Discrete/Continuous                         |
 | Parallel API       | Yes                                         |
@@ -42,7 +42,20 @@ Adversary action space: `[no_action, move_left, move_right, move_down, move_up]`
 ### Arguments
 
 ``` python
-simple_push_v3.env(max_cycles=25, continuous_actions=False, dynamic_rescaling=True, num_agent_neighbors=None, num_landmark_neighbors=None, radius=None, knn_mode="compact")
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_push-v3",
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    num_agent_neighbors=None,
+    num_landmark_neighbors=None,
+    radius=None,
+    knn_mode="compact",
+)
 ```
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
@@ -61,10 +74,8 @@ the full stable entity slots and zeros hidden entities. Landmark colors remain a
 their position slots. The good agent's private goal-relative position is always retained.
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.simple_push.simple_push
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

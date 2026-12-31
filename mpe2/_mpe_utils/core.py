@@ -274,6 +274,10 @@ class World:  # multi-agent world
         # compute actual distance between entities
         delta_pos = entity_a.state.p_pos - entity_b.state.p_pos
         dist = np.sqrt(np.sum(np.square(delta_pos)))
+        if dist == 0:
+            # Coincident centers have no contact normal. Let existing motion
+            # and action forces separate the entities.
+            return [None, None]
         # minimum allowable distance
         dist_min = entity_a.size + entity_b.size
         # softmax penetration

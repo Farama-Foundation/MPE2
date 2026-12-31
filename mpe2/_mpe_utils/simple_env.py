@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import os
 from typing import TYPE_CHECKING, Any, Callable
 
@@ -294,7 +295,8 @@ class SimpleEnv(AECEnv):
         next_idx = (current_idx + 1) % self.num_agents
         self.agent_selection = self._agent_selector.next()
 
-        self.current_actions[current_idx] = action
+        # copy: actions are decoded in place after all agents have acted
+        self.current_actions[current_idx] = copy.copy(action)
 
         if next_idx == 0:
             self._execute_world_step()

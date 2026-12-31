@@ -14,7 +14,7 @@ lastpage:
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import               | `from mpe2 import collect_treasure_v2`                                    |
+| Environment ID     | `mpe/collect_treasure-v2` |
 |----------------------|---------------------------------------------------------------------------|
 | Actions              | Discrete/Continuous                                                       |
 | Parallel API         | Yes                                                                       |
@@ -67,7 +67,12 @@ one-hot type. Masked mode uses world order for both groups.
 ### Arguments
 
 ``` python
-collect_treasure_v2.env(
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/collect_treasure-v2",
     num_collectors=6,
     num_deposits=2,
     num_treasures=6,
@@ -107,15 +112,13 @@ among live treasures. In masked mode a collected treasure's original slot contai
 
 ### Respawn version change
 
-`collect_treasure_v2` draws treasure respawns from the environment's random generator.
-`collect_treasure_v1` drew them from a copy taken at reset, so respawn positions and types
+`mpe/collect_treasure-v2` draws treasure respawns from the environment's random generator.
+`mpe/collect_treasure-v1` drew them from a copy taken at reset, so respawn positions and types
 repeated the random numbers used for the starting layout.
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.collect_treasure.collect_treasure
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

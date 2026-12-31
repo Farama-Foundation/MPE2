@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import numpy as np
+import pettingzoo
 import pytest
 
-from mpe2 import collect_treasure_v2
+import mpe2  # noqa: F401 - register environments
 from mpe2.collect_treasure.collect_treasure import Scenario
 
 
@@ -22,8 +23,13 @@ def scenario_world():
 
 @pytest.fixture
 def collect_treasure_env():
-    env = collect_treasure_v2.parallel_env(
-        num_collectors=1, num_deposits=1, num_treasures=1, max_cycles=5
+    env = pettingzoo.make(
+        "parallel",
+        "mpe/collect_treasure-v2",
+        num_collectors=1,
+        num_deposits=1,
+        num_treasures=1,
+        max_cycles=5,
     )
     env.reset(seed=123)
     yield env
@@ -86,8 +92,13 @@ def test_delivery_reward_is_preserved_after_post_step(scenario_world) -> None:
 
 
 def _respawn_after_reset(seed: int):
-    env = collect_treasure_v2.parallel_env(
-        num_collectors=2, num_deposits=1, num_treasures=1, max_cycles=5
+    env = pettingzoo.make(
+        "parallel",
+        "mpe/collect_treasure-v2",
+        num_collectors=2,
+        num_deposits=1,
+        num_treasures=1,
+        max_cycles=5,
     )
     env.reset(seed=seed)
     world = env.unwrapped.world

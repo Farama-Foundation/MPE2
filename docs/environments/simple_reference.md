@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_reference.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import             |      `from mpe2 import simple_reference_v3`      |
+| Environment ID     | `mpe/simple_reference-v3` |
 |--------------------|--------------------------------------------------|
 | Actions            | Discrete/Continuous                              |
 | Parallel API       | Yes                                              |
@@ -43,7 +43,17 @@ Agent continuous action space: `[no_action, move_left, move_right, move_down, mo
 ### Arguments
 
 ``` python
-simple_reference_v3.env(local_ratio=0.5, max_cycles=25, continuous_actions=False, dynamic_rescaling=True)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_reference-v3",
+    local_ratio=0.5,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+)
 ```
 
 
@@ -56,10 +66,8 @@ simple_reference_v3.env(local_ratio=0.5, max_cycles=25, continuous_actions=False
 `dynamic_rescaling`: Whether to rescale the size of agents and landmarks based on the screen size
 
 ## API
-```{eval-rst}
-.. currentmodule:: mpe2.simple_reference.simple_reference
 
-.. autoclass:: env
-.. autoclass:: raw_env
-   :members:
-```
+Use `"aec"` for one agent at a time or `"parallel"` for simultaneous actions.
+Both APIs accept the options above. See the [AEC](https://pettingzoo.farama.org/api/aec/)
+and [Parallel](https://pettingzoo.farama.org/api/parallel/) references for the
+interaction methods.

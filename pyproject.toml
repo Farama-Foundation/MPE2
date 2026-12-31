@@ -23,13 +23,19 @@ classifiers = [
     'Intended Audience :: Science/Research',
     'Topic :: Scientific/Engineering :: Artificial Intelligence',
 ]
-dependencies = ["pettingzoo>=1.24.3", "pygame-ce>=2.3.0", "scipy>=1.7.0"]
+dependencies = [
+    "gymnasium>=1.1.0",
+    "numpy>=2.0",
+    "pettingzoo>=1.27.0",
+    "pygame-ce>=2.3.0",
+    "scipy>=1.13.0",
+]
 dynamic = ["version"]
 
 [project.optional-dependencies]
 testing = [
     "pynput==1.7.6",
-    "pytest==8.0.0",
+    "pytest==9.0.3",
     "pytest-cov==4.1.0",
     "pytest-xdist==3.5.0",
     "pre-commit==3.5.0",

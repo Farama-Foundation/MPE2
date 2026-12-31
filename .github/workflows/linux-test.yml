@@ -11,12 +11,6 @@ on:
         - 'pyproject.toml'
         branches: [main]
     pull_request:
-        paths:
-        - '.github/workflows/linux-test.yml'
-        - 'mpe2/**'
-        - 'test/**'
-        - 'setup.py'
-        - 'pyproject.toml'
         branches: [main]
 
 permissions:

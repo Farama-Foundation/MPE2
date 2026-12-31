@@ -10,7 +10,7 @@ lastpage:
 ```
 
 ```{project-heading}
-A set of communication-oriented environments
+Multi-agent environments for studying communication, cooperation, and competition.
 ```
 
 ```{figure} _static/img/mpe-simple-tag.gif
@@ -18,7 +18,7 @@ A set of communication-oriented environments
    :width: 300
 ```
 
-Multi Particle Environments 2 (MPE2) is collection of environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
+Multi Particle Environments 2 (MPE2) is a collection of environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
 
 These environments are originally from [OpenAI’s MPE codebase](https://github.com/openai/multiagent-particle-envs), with several minor fixes, mostly related to making the action space discrete by default, making the rewards consistent and cleaning up the observation space of certain environments. MPE2 additionally includes 3 new environments.
 
@@ -33,13 +33,14 @@ pip install mpe2
 
 ## Example
 
-To launch a [Simple Push](/environments/simple_push/) environment with random agents:
+To launch a {doc}`Simple Push <environments/simple_push>` environment with random agents:
 
 ```{code-block} python
 
-from mpe2 import simple_push_v3
+import mpe2
+import pettingzoo
 
-env = simple_push_v3.env(render_mode="human")
+env = pettingzoo.make("aec", "mpe/simple_push-v3", render_mode="human")
 env.reset(seed=42)
 
 for agent in env.agent_iter():
@@ -56,15 +57,17 @@ for agent in env.agent_iter():
 env.close()
 ```
 
-With PettingZoo 1.27 or later, import `mpe2` to register its environments, then
-choose the AEC or Parallel API when calling `make`.
+MPE2 requires PettingZoo 1.27 or later. Import `mpe2` to register all 12
+environments. Replace versioned module imports and direct constructors with
+`pettingzoo.make`. Choose `"aec"` for one agent at a time or `"parallel"`
+for simultaneous actions. Pass the same environment options by keyword.
 
 ```python
 import mpe2
-from pettingzoo import make
+import pettingzoo
 
-env = make("aec", "mpe/simple_push-v3", max_cycles=50)
-parallel_env = make("parallel", "mpe/simple_push-v3", max_cycles=50)
+env = pettingzoo.make("aec", "mpe/simple_push-v3", max_cycles=50)
+parallel_env = pettingzoo.make("parallel", "mpe/simple_push-v3", max_cycles=50)
 ```
 
 
@@ -125,7 +128,8 @@ environments/collect_treasure
 :hidden:
 :caption: Development
 
-Github <https://github.com/Farama-Foundation/MPE2>
 release_notes/index
+GitHub <https://github.com/Farama-Foundation/MPE2>
 Contribute to the Docs <https://github.com/Farama-Foundation/MPE2/blob/main/docs/README.md>
+Farama Discord <https://discord.gg/PfR7a79FpQ>
 ```

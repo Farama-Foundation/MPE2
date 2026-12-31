@@ -4,7 +4,7 @@
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Import               | `from mpe2 import simple_formation_v2`        |
+| Environment ID     | `mpe/simple_formation-v2` |
 |----------------------|-----------------------------------------------|
 | Actions              | Discrete/Continuous                           |
 | Parallel API         | Yes                                           |
@@ -29,7 +29,18 @@ Agent action space: `[no_action, move_left, move_right, move_down, move_up]`
 ### Arguments
 
 ``` python
-simple_formation_v2.env(N=4, max_cycles=25, continuous_actions=False, dynamic_rescaling=True, terminate_on_success=False)
+import mpe2
+import pettingzoo
+
+env = pettingzoo.make(
+    "aec",
+    "mpe/simple_formation-v2",
+    N=4,
+    max_cycles=25,
+    continuous_actions=False,
+    dynamic_rescaling=True,
+    terminate_on_success=False,
+)
 ```
 
 `N`: number of agents
@@ -70,7 +81,7 @@ def _find_angle(pose: np.ndarray) -> float:
     return angle
 
 
-class raw_env(SimpleEnv, EzPickle):
+class _RawEnv(SimpleEnv, EzPickle):
     def __init__(
         self,
         N: int = 4,
@@ -107,8 +118,8 @@ class raw_env(SimpleEnv, EzPickle):
         self.metadata["name"] = "simple_formation_v2"
 
 
-env = make_env(raw_env)
-parallel_env = parallel_wrapper_fn(env)
+_make_aec = make_env(_RawEnv)
+_make_parallel = parallel_wrapper_fn(_make_aec)
 
 
 class Scenario(BaseScenario):

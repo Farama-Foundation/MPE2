@@ -1,23 +1,26 @@
 [![Python](https://img.shields.io/pypi/pyversions/mpe2.svg)](https://pypi.org/project/mpe2/)
-[![PyPI version](https://badge.fury.io/py/mpe2.svg)](https://badge.fury.io/py/mpe2)
+[![PyPI version](https://img.shields.io/pypi/v/mpe2.svg)](https://pypi.org/project/mpe2/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Farama-Foundation/MPE2/linux-test.yml?branch=main&label=tests)](https://github.com/Farama-Foundation/MPE2/actions/workflows/linux-test.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![License](https://img.shields.io/github/license/Farama-Foundation/MPE2)](https://github.com/Farama-Foundation/MPE2/blob/main/LICENSE)
 
 <p align="center">
-    <a href="https://mpe2.farama.org/" target = "_blank">
+  <a href="https://mpe2.farama.org/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/mpe2-text-transparent-white.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/mpe2-text-transparent.png">
       <img alt="MPE2" src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/docs/_static/img/mpe2-text-transparent.png" width="500px">
     </picture>
-</a>
+  </a>
+</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Farama-Foundation/MPE2/main/docs/_static/img/mpe-simple-tag.gif" width=300 alt="GIF for MPE2 simple_tag environment">
 </p>
 
-Multi Particle Environments 2 (MPE2) are a set of communication-oriented environments where particle agents can (sometimes) move, communicate, see each other, push each other around, and interact with fixed landmarks.
+MPE2 provides [PettingZoo](https://pettingzoo.farama.org/) environments for studying communication, cooperation, and competition. Agents move through a shared space, interact with landmarks, and, in some tasks, send messages to one another.
+
+[Documentation](https://mpe2.farama.org/) · [PyPI](https://pypi.org/project/mpe2/) · [License](https://github.com/Farama-Foundation/MPE2/blob/main/LICENSE) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MPE2/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 These environments are originally from [OpenAI’s MPE codebase](https://github.com/openai/multiagent-particle-envs), with several minor fixes, mostly related to making the action space discrete by default, making the rewards consistent and cleaning up the observation space of certain environments. MPE2 additionally includes 3 new environments.
 
@@ -33,13 +36,14 @@ pip install mpe2
 
 ### Basic Example
 
-To launch a [Simple Push](/environments/simple_push/) environment with random agents:
+To launch a [Simple Push](https://mpe2.farama.org/environments/simple_push/) environment with random agents:
 
 ```{code-block} python
 
-from mpe2 import simple_push_v3
+import mpe2
+import pettingzoo
 
-env = simple_push_v3.env(render_mode="human")
+env = pettingzoo.make("aec", "mpe/simple_push-v3", render_mode="human")
 env.reset(seed=42)
 
 for agent in env.agent_iter():
@@ -56,15 +60,17 @@ for agent in env.agent_iter():
 env.close()
 ```
 
-With PettingZoo 1.27 or later, import `mpe2` to register its environments, then
-choose the AEC or Parallel API when calling `make`.
+MPE2 requires PettingZoo 1.27 or later. Import `mpe2` to register all 12
+environments. Replace versioned module imports and direct constructors with
+`pettingzoo.make`. Choose `"aec"` for one agent at a time or `"parallel"`
+for simultaneous actions. Pass the same environment options by keyword.
 
 ```python
 import mpe2
-from pettingzoo import make
+import pettingzoo
 
-env = make("aec", "mpe/simple_push-v3", max_cycles=50)
-parallel_env = make("parallel", "mpe/simple_push-v3", max_cycles=50)
+env = pettingzoo.make("aec", "mpe/simple_push-v3", max_cycles=50)
+parallel_env = pettingzoo.make("parallel", "mpe/simple_push-v3", max_cycles=50)
 ```
 
 ### Types of Environments
@@ -79,7 +85,7 @@ Collect Treasure, Simple Formation, Simple Line, Simple Reference, Simple Speake
 
 * **Visibility** determines which other agents and landmarks an agent can observe. Simple World Comm has forests that hide agents. The environments listed under Partial Observability also support distance-based filtering.
 
-* **Communication**: Some agents in some environments can broadcast a message as a part of its action (see action space for more details) which will be transmitted to each agent that is allowed to see that message. In Simple Crypto, this message is used to signal that Bob and Eve have reconstructed the message.
+* **Communication**: Some agents in some environments can broadcast a message as part of their actions (see action space for more details) which will be transmitted to each agent that is allowed to see that message. In Simple Crypto, this message is used to signal that Bob and Eve have reconstructed the message.
 
 * **Color** helps identify agents and landmarks in the rendered environment. Some observations also encode color, such as the goal and landmark colors seen by the good agent in Simple Push.
 
@@ -87,7 +93,7 @@ Collect Treasure, Simple Formation, Simple Line, Simple Reference, Simple Speake
 
 ### Termination
 
-The game terminates after the number of cycles specified by the `max_cycles` environment argument is executed. The default for all environments is 25 cycles, as in the original OpenAI source code.
+The episode is truncated when it reaches `max_cycles`. The default for all environments is 25 cycles, as in the original OpenAI source code.
 
 ### Observation Space
 
@@ -102,7 +108,7 @@ support optional observation filters. Set `radius` to a positive finite distance
 at or within that Euclidean distance. Then `num_agent_neighbors` and `num_landmark_neighbors`
 can each limit the visible count to a positive integer. All three default to `None`.
 
-For example, `simple_spread_v4.env(radius=0.75, num_agent_neighbors=2, knn_mode="masked")`
+For example, `pettingzoo.make("aec", "mpe/simple_spread-v4", radius=0.75, num_agent_neighbors=2, knn_mode="masked")`
 shows each agent up to two other agents within 0.75 units and every landmark in that radius.
 
 - `"compact"` (default) packs each filtered group nearest-first and zero-pads unused slots.
@@ -126,7 +132,7 @@ The action space is a continuous action space representing the movements and com
 
 Rendering displays the scene in a window that automatically grows if agents wander beyond its border. Communication is rendered at the bottom of the scene. The `render()` method also returns the pixel map of the rendered area.
 
-### Citation
+## Citation
 
 The MPE environments were originally described in the following work:
 

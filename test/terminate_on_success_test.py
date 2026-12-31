@@ -1,15 +1,20 @@
 from __future__ import annotations
 
 import numpy as np
+import pettingzoo
 import pytest
 
-from mpe2 import simple_spread_v4
+import mpe2  # noqa: F401 - register environments
 
 
 def _run_covering_landmarks_on_cycle(max_cycles: int, success_cycle: int):
     """Run simple_spread with no-op actions, covering every landmark before `success_cycle`."""
-    env = simple_spread_v4.parallel_env(
-        N=3, max_cycles=max_cycles, terminate_on_success=True
+    env = pettingzoo.make(
+        "parallel",
+        "mpe/simple_spread-v4",
+        N=3,
+        max_cycles=max_cycles,
+        terminate_on_success=True,
     )
     env.reset(seed=0)
     world = env.unwrapped.world
@@ -60,14 +65,12 @@ def test_no_success_is_truncated_at_max_cycles() -> None:
     "env_name",
     ["simple_spread_v4", "simple_tag_v4", "simple_line_v2", "simple_formation_v2"],
 )
-@pytest.mark.parametrize("api", ["env", "parallel_env"])
+@pytest.mark.parametrize("api", ["aec", "parallel"])
 @pytest.mark.parametrize("success_cycle", [1, 2, None])
 def test_versioned_success_boundary(env_name, api, success_cycle, monkeypatch):
     """Exercise shared cycle handling in every affected environment and API."""
-    from mpe2.all_modules import mpe_environments
-
-    module = mpe_environments[f"mpe/{env_name}"]
-    env = getattr(module, api)(max_cycles=2, terminate_on_success=True)
+    env_id = "mpe/" + env_name.replace("_v", "-v")
+    env = pettingzoo.make(api, env_id, max_cycles=2, terminate_on_success=True)
     try:
         env.reset(seed=0)
         raw = env.unwrapped
@@ -75,7 +78,7 @@ def test_versioned_success_boundary(env_name, api, success_cycle, monkeypatch):
         monkeypatch.setattr(
             raw.scenario, "is_terminal", lambda world: raw.steps == success_cycle
         )
-        if api == "parallel_env":
+        if api == "parallel":
             while env.agents:
                 _, _, terminations, truncations, _ = env.step(
                     {a: 0 for a in env.agents}
