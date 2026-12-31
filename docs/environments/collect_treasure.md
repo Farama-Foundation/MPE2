@@ -14,7 +14,7 @@ lastpage:
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Environment ID     | `mpe/collect_treasure-v1` |
+| Environment ID     | `mpe/collect_treasure-v2` |
 |----------------------|---------------------------------------------------------------------------|
 | Actions              | Discrete/Continuous                                                       |
 | Parallel API         | Yes                                                                       |
@@ -72,7 +72,7 @@ import pettingzoo
 
 env = pettingzoo.make(
     "aec",
-    "mpe/collect_treasure-v1",
+    "mpe/collect_treasure-v2",
     num_collectors=6,
     num_deposits=2,
     num_treasures=6,
@@ -109,6 +109,12 @@ among live treasures. In masked mode a collected treasure's original slot contai
 
 `knn_mode`: ``"compact"`` (default) preserves the existing nearest-first representation;
 ``"masked"`` retains stable full agent/treasure slots and zeros unobserved entries.
+
+### Respawn version change
+
+`mpe/collect_treasure-v2` draws treasure respawns from the environment's random generator.
+`mpe/collect_treasure-v1` drew them from a copy taken at reset, so respawn positions and types
+repeated the random numbers used for the starting layout.
 
 ## API
 

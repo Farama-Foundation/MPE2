@@ -18,7 +18,7 @@ from pettingzoo.test.state_test import state_test
 import mpe2  # noqa: F401 - register environments
 
 all_envs = [
-    "mpe/collect_treasure-v1",
+    "mpe/collect_treasure-v2",
     "mpe/simple_adversary-v3",
     "mpe/simple_crypto-v3",
     "mpe/simple_formation-v2",
@@ -153,7 +153,7 @@ partial_obs_envs = [
     ],
     # Collect Treasure: typed agents/treasures remain aligned in compact PO.
     [
-        "mpe/collect_treasure-v1",
+        "mpe/collect_treasure-v2",
         dict(
             num_collectors=4,
             num_deposits=2,
@@ -198,17 +198,17 @@ partial_obs_envs = [
 ]
 
 parameterized_envs = [
-    ["mpe/collect_treasure-v1", dict(max_cycles=50)],
+    ["mpe/collect_treasure-v2", dict(max_cycles=50)],
     [
-        "mpe/collect_treasure-v1",
+        "mpe/collect_treasure-v2",
         dict(num_collectors=4, num_deposits=2, num_treasures=4, max_cycles=50),
     ],
     [
-        "mpe/collect_treasure-v1",
+        "mpe/collect_treasure-v2",
         dict(continuous_actions=True, max_cycles=50),
     ],
     [
-        "mpe/collect_treasure-v1",
+        "mpe/collect_treasure-v2",
         dict(
             num_collectors=3,
             num_deposits=1,
@@ -389,7 +389,7 @@ def test_seeded_render_is_deterministic():
 
 @pytest.mark.parametrize(
     "env_id",
-    ["mpe/collect_treasure-v1", "mpe/simple_reference-v3", "mpe/simple_spread-v4"],
+    ["mpe/collect_treasure-v2", "mpe/simple_reference-v3", "mpe/simple_spread-v4"],
 )
 def test_step_does_not_modify_actions(env_id):
     env = pettingzoo.make("parallel", env_id)

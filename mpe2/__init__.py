@@ -5,7 +5,7 @@ __version__ = "1.2.0"
 
 # PettingZoo loads the simulation code only when the environment is created.
 for _name, _version in (
-    ("collect_treasure", 1),
+    ("collect_treasure", 2),
     ("simple", 3),
     ("simple_adversary", 3),
     ("simple_crypto", 3),

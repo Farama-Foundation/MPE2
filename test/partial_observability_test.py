@@ -191,7 +191,7 @@ def test_world_comm_compact_roles_follow_visibility_and_nearest_order() -> None:
             },
         ),
         (
-            "mpe/collect_treasure-v1",
+            "mpe/collect_treasure-v2",
             {
                 "num_collectors": 4,
                 "num_deposits": 2,
@@ -236,7 +236,7 @@ def test_masked_mode_keeps_full_observation_shape(env_id, kwargs) -> None:
         "mpe/simple_spread-v4",
         "mpe/simple_tag-v4",
         "mpe/simple_adversary-v3",
-        "mpe/collect_treasure-v1",
+        "mpe/collect_treasure-v2",
         "mpe/simple_push-v3",
         "mpe/simple_world_comm-v3",
     ],
