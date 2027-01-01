@@ -56,6 +56,9 @@ class SimpleEnv(AECEnv):
     ) -> None:
         super().__init__()
 
+        # Every environment sets its own name, so the dictionary cannot be shared.
+        self.metadata = self.metadata.copy()
+
         self.render_mode = render_mode
         # Only the freetype subsystem is needed to build the offscreen surface and
         # draw agent labels; a full pygame.init() also starts the audio/joystick
