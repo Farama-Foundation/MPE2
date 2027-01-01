@@ -319,9 +319,11 @@ class SimpleEnv(AECEnv):
             self.render()
 
     def enable_render(self, mode: str = "human") -> None:
-        if not self.renderOn and mode == "human":
-            assert self.screen is not None
-            self.screen = pygame.display.set_mode(self.screen.get_size())
+        # Reopen the window if it was closed by another environment.
+        if mode == "human" and (
+            not self.renderOn or pygame.display.get_surface() is not self.screen
+        ):
+            self.screen = pygame.display.set_mode([self.width, self.height])
             self.clock = pygame.time.Clock()
             self.renderOn = True
 
@@ -411,6 +413,9 @@ class SimpleEnv(AECEnv):
                 text_line += 1
 
     def close(self) -> None:
-        if self.screen is not None:
-            pygame.quit()
-            self.screen = None
+        # Only close the window. pygame.quit() would also break the fonts and windows
+        # of all other environments in the process.
+        if self.renderOn:
+            pygame.display.quit()
+            self.screen = pygame.Surface([self.width, self.height])
+            self.renderOn = False
