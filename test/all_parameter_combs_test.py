@@ -310,6 +310,8 @@ parameterized_envs = [
             max_cycles=50,
         ),
     ],
+    ["mpe/simple_world_comm-v3", dict(num_food=0, max_cycles=50)],
+    ["mpe/simple_world_comm-v3", dict(num_good=0, max_cycles=50)],
     [
         "mpe/simple_adversary-v3",
         dict(N=4, continuous_actions=True, max_cycles=50),
