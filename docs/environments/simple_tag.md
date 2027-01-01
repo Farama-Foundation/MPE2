@@ -62,6 +62,7 @@ env = pettingzoo.make(
     continuous_actions=False,
     dynamic_rescaling=True,
     curriculum=False,
+    terminate_on_success=False,
     num_agent_neighbors=None,
     num_landmark_neighbors=None,
     radius=None,

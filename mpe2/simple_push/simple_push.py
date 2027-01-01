@@ -51,6 +51,8 @@ env = pettingzoo.make(
 
 `max_cycles`:  number of frames (a step for each agent) until game terminates
 
+`continuous_actions`: Whether agent action spaces are discrete(default) or continuous
+
 `dynamic_rescaling`: Whether to rescale the size of agents and landmarks based on the screen size
 
 `num_agent_neighbors`: Optional nearest-agent cap. There is only one other agent, so radius is

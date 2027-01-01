@@ -19,7 +19,7 @@ This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 env
 | State Values       | (-inf,inf)                             |
 
 
-In this environment a single agent sees a landmark position and is rewarded based on how close it gets to the landmark (Euclidean distance). This is not a multiagent environment, and is primarily intended for debugging purposes.
+In this environment a single agent sees a landmark position and is rewarded based on how close it gets to the landmark (negative squared Euclidean distance). This is not a multiagent environment, and is primarily intended for debugging purposes.
 
 Observation space: `[self_vel, landmark_rel_position]`
 

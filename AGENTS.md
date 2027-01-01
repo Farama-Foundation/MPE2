@@ -18,8 +18,9 @@
 
 ## How to update docs when adding or updating envs
 
-- Add an icon in `docs/_static/img/icons/` named exactly `<env_name>.png`.
-- Add a preview gif in `docs/environments/mpe2/` named `mpe2_<env_name>.gif`.
+- Add an icon in `docs/_static/icons/` named exactly `<env_name>.png`.
+- Add a preview gif in `docs/_static/videos/` named `mpe2_<env_name>.gif`.
+- Add the environment to `all_envs["mpe2"]` in `docs/_scripts/gen_envs_display.py`. Both scripts below use this list.
 - Regenerate the API/doc page from docstrings:
 
 ```bash
@@ -32,15 +33,14 @@ python docs/_scripts/gen_envs_mds.py
 python docs/_scripts/gen_envs_display.py
 ```
 
-- Edit `docs/index.md` and `docs/mpe2.md` to include the new env in navigation (`toctree`).
-- Edit `docs/_scripts/gen_envs_display.py` `all_envs["mpe2"]` if you keep that list in sync manually.
-- Regenerate/commit the generated page output in `docs/environments/mpe2/list.html` after script changes.
+- Edit `docs/index.md` to include the new env in navigation (`toctree`), and `docs/mpe2.md` and `docs/_extra/llms.txt` to describe it.
+- Commit the generated pages `docs/environments/<env_name>.md` and `docs/environments/list.html`.
 
 ## Naming and path rules to avoid mismatches
 
 - Use a hyphenated version in the registry ID (for example `mpe/simple_example-v1`).
 - The generated docs source file should be under `docs/environments/` and use the base name (for example `docs/environments/simple_example.md`).
-- The gif used in docs pages follows `mpe2/environments/mpe2_<base_name>.gif` in generated links.
+- The gif used in docs pages follows `_static/videos/mpe2_<base_name>.gif` in generated links.
 
 ## GitHub Actions
 

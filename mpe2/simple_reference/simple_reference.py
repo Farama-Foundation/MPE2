@@ -21,7 +21,7 @@ This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 env
 
 This environment has 2 agents and 3 landmarks of different colors. Each agent wants to get closer to their target landmark, which is known only by the other agents. Both agents are simultaneous speakers and listeners.
 
-Locally, the agents are rewarded by their distance to their target landmark. Globally, all agents are rewarded by the average distance of all the agents to their respective landmarks. The relative weight of these rewards is controlled by the `local_ratio` parameter.
+Locally, each agent is rewarded by the distance of the other agent to the target landmark of that agent, which only the rewarded agent knows. Globally, all agents are rewarded by the average distance of all the agents to their respective landmarks. The relative weight of these rewards is controlled by the `local_ratio` parameter.
 
 Agent observation space: `[self_vel, all_landmark_rel_positions, goal_landmark_color, communication]`
 
