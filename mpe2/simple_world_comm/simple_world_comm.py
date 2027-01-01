@@ -420,10 +420,11 @@ class Scenario(BaseScenario):
         for food in world.food:
             if self.is_collision(agent, food):
                 rew += 2
-        rew -= 0.05 * min(
-            np.sqrt(np.sum(np.square(food.state.p_pos - agent.state.p_pos)))
-            for food in world.food
-        )
+        if world.food:
+            rew -= 0.05 * min(
+                np.sqrt(np.sum(np.square(food.state.p_pos - agent.state.p_pos)))
+                for food in world.food
+            )
 
         return rew
 
@@ -433,7 +434,7 @@ class Scenario(BaseScenario):
         shape = True
         agents = self.good_agents(world)
         adversaries = self.adversaries(world)
-        if shape:
+        if shape and agents:
             rew -= 0.1 * min(
                 np.sqrt(np.sum(np.square(a.state.p_pos - agent.state.p_pos)))
                 for a in agents
