@@ -7,6 +7,7 @@ retain the full-observation slot layout and zero unobserved entities.
 
 from __future__ import annotations
 
+import copy
 from numbers import Real
 from typing import TYPE_CHECKING, Callable, Literal, Sequence, TypeVar
 
@@ -14,8 +15,10 @@ import numpy as np
 
 if TYPE_CHECKING:
     from mpe2._mpe_utils.core import Agent, Entity
+    from mpe2._mpe_utils.scenario import BaseScenario
 
 _EntityT = TypeVar("_EntityT", bound="Entity")
+_ScenarioT = TypeVar("_ScenarioT", bound="BaseScenario")
 KNNMode = Literal["compact", "masked"]
 
 
@@ -46,6 +49,15 @@ def validate_partial_observability(
         "compact",
         "masked",
     ), "knn_mode must be 'compact' or 'masked'."
+
+
+def without_partial_observability(scenario: _ScenarioT) -> _ScenarioT:
+    """Return a copy of the scenario whose observations have no visibility limits."""
+    scenario = copy.copy(scenario)
+    for name in ("num_agent_neighbors", "num_landmark_neighbors", "radius"):
+        if hasattr(scenario, name):
+            setattr(scenario, name, None)
+    return scenario
 
 
 def nearest_entities(
