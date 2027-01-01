@@ -116,6 +116,9 @@ shows each agent up to two other agents within 0.75 units and every landmark in 
 - `"masked"` gives each entity a fixed slot and zeros hidden entries. Each agent keeps
   its full observation size as neighbors move in and out of view.
 
+The limits only apply to the observations of the agents. `state()` always joins the full
+observations of all agents, so it has the same size with and without them.
+
 ### Action Space
 
 Note: [OpenAI's MPE](https://github.com/openai/multiagent-particle-envs) uses continuous action spaces by default.

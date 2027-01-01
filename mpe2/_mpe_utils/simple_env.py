@@ -15,6 +15,7 @@ from pettingzoo.utils import wrappers
 from pettingzoo.utils.agent_selector import AgentSelector
 
 from mpe2._mpe_utils.core import Agent
+from mpe2._mpe_utils.partial_observability import without_partial_observability
 
 if TYPE_CHECKING:
     from mpe2._mpe_utils.core import World
@@ -99,7 +100,6 @@ class SimpleEnv(AECEnv):
         # set spaces
         self.action_spaces: dict[str, spaces.Space] = dict()
         self.observation_spaces: dict[str, spaces.Space] = dict()
-        state_dim = 0
         for agent in self.world.agents:
             if agent.movable:
                 space_dim = self.world.dim_p * 2 + 1
@@ -114,7 +114,6 @@ class SimpleEnv(AECEnv):
                     space_dim *= self.world.dim_c
 
             obs_dim = len(self.scenario.observation(agent, self.world))
-            state_dim += obs_dim
             if self.continuous_actions:
                 self.action_spaces[agent.name] = spaces.Box(
                     low=0, high=1, shape=(space_dim,)
@@ -131,7 +130,7 @@ class SimpleEnv(AECEnv):
         self.state_space = spaces.Box(
             low=-np.float32(np.inf),
             high=+np.float32(np.inf),
-            shape=(state_dim,),
+            shape=self.state().shape,
             dtype=np.float32,
         )
 
@@ -159,8 +158,10 @@ class SimpleEnv(AECEnv):
         ).astype(np.float32)
 
     def state(self) -> np.ndarray:
+        # The state is a global view, so it ignores the partial observability limits.
+        scenario = without_partial_observability(self.scenario)
         states = tuple(
-            self.scenario.observation(
+            scenario.observation(
                 self.world.agents[self._index_map[agent]], self.world
             ).astype(np.float32)
             for agent in self.possible_agents

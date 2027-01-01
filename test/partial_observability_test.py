@@ -278,3 +278,46 @@ def test_partial_observability_arguments_are_validated(kwargs) -> None:
 def test_landmark_only_or_nonspatial_environments_do_not_expose_po(env_id) -> None:
     with pytest.raises(TypeError):
         pettingzoo.make("aec", env_id, radius=0.5)
+
+
+@pytest.mark.parametrize(
+    "env_id",
+    [
+        "mpe/simple_spread-v4",
+        "mpe/simple_tag-v4",
+        "mpe/simple_adversary-v3",
+        "mpe/collect_treasure-v1",
+        "mpe/simple_push-v3",
+        "mpe/simple_world_comm-v3",
+    ],
+)
+@pytest.mark.parametrize(
+    "limits",
+    [
+        {"radius": 0.3},
+        {"num_agent_neighbors": 1, "num_landmark_neighbors": 1},
+        {"radius": 0.3, "knn_mode": "masked"},
+    ],
+)
+def test_state_ignores_visibility_limits(env_id, limits) -> None:
+    # Without limits, the mode only changes the entity order in collect_treasure.
+    knn_mode = limits.get("knn_mode", "compact")
+    full_env = pettingzoo.make("parallel", env_id, knn_mode=knn_mode)
+    limited_env = pettingzoo.make("parallel", env_id, **limits)
+    try:
+        assert limited_env.state_space == full_env.state_space
+        full_obs, _ = full_env.reset(seed=0)
+        limited_obs, _ = limited_env.reset(seed=0)
+        assert any(
+            not np.array_equal(full_obs[agent], limited_obs[agent])
+            for agent in full_env.agents
+        )
+
+        for action in (1, 2, 3, 4):
+            np.testing.assert_array_equal(limited_env.state(), full_env.state())
+            actions = {agent: action for agent in full_env.agents}
+            full_env.step(actions)
+            limited_env.step(actions)
+    finally:
+        full_env.close()
+        limited_env.close()
