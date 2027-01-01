@@ -268,7 +268,7 @@ def test_partial_observability_arguments_are_validated(kwargs) -> None:
     "env_id",
     [
         "mpe/simple-v3",
-        "mpe/simple_crypto-v3",
+        "mpe/simple_crypto-v4",
         "mpe/simple_formation-v2",
         "mpe/simple_line-v2",
         "mpe/simple_reference-v3",

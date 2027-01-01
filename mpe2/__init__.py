@@ -8,7 +8,7 @@ for _name, _version in (
     ("collect_treasure", 1),
     ("simple", 3),
     ("simple_adversary", 3),
-    ("simple_crypto", 3),
+    ("simple_crypto", 4),
     ("simple_formation", 2),
     ("simple_line", 2),
     ("simple_push", 3),

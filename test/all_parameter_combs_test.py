@@ -20,7 +20,7 @@ import mpe2  # noqa: F401 - register environments
 all_envs = [
     "mpe/collect_treasure-v1",
     "mpe/simple_adversary-v3",
-    "mpe/simple_crypto-v3",
+    "mpe/simple_crypto-v4",
     "mpe/simple_formation-v2",
     "mpe/simple_line-v2",
     "mpe/simple_push-v3",
@@ -224,9 +224,9 @@ parameterized_envs = [
         "mpe/simple_push-v3",
         dict(continuous_actions=True, max_cycles=50),
     ],
-    ["mpe/simple_crypto-v3", dict(max_cycles=50)],
+    ["mpe/simple_crypto-v4", dict(max_cycles=50)],
     [
-        "mpe/simple_crypto-v3",
+        "mpe/simple_crypto-v4",
         dict(continuous_actions=True, max_cycles=50),
     ],
     ["mpe/simple_speaker_listener-v4", dict(max_cycles=50)],

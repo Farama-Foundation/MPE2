@@ -13,7 +13,7 @@ env_icon: "../../_static/icons/simple_crypto.png"
 
 This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 environments</a>. Please read that page first for general information.
 
-| Environment ID     | `mpe/simple_crypto-v3` |
+| Environment ID     | `mpe/simple_crypto-v4` |
 |--------------------|-----------------------------------------------|
 | Actions            | Discrete/Continuous                           |
 | Parallel API       | Yes                                           |
@@ -54,7 +54,7 @@ import pettingzoo
 
 env = pettingzoo.make(
     "aec",
-    "mpe/simple_crypto-v3",
+    "mpe/simple_crypto-v4",
     max_cycles=25,
     continuous_actions=False,
     dynamic_rescaling=True,
@@ -66,6 +66,12 @@ env = pettingzoo.make(
 `continuous_actions`: Whether agent action spaces are discrete(default) or continuous
 
 `dynamic_rescaling`: Whether to rescale the size of agents and landmarks based on the screen size
+
+### Silent message version change
+
+`mpe/simple_crypto-v4` also scores messages that are all zeros. In `mpe/simple_crypto-v3`,
+Bob and Eve got the same reward for such a message as for the correct one. This only
+changes the rewards with `continuous_actions=True`.
 
 ## API
 
