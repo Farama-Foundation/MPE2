@@ -5,7 +5,7 @@
 Key points for using MPE2:
 
 - Install with `pip install mpe2`.
-- Import `mpe2` to register the environments with PettingZoo 1.27 or later. Environment IDs include `mpe/collect_treasure-v1`, `mpe/simple-v3`, `mpe/simple_adversary-v3`, `mpe/simple_crypto-v3`, `mpe/simple_formation-v2`, `mpe/simple_line-v2`, `mpe/simple_push-v3`, `mpe/simple_reference-v3`, `mpe/simple_speaker_listener-v4`, `mpe/simple_spread-v4`, `mpe/simple_tag-v4`, `mpe/simple_world_comm-v3`.
+- Import `mpe2` to register the environments with PettingZoo 1.27 or later. Environment IDs include `mpe/collect_treasure-v1`, `mpe/simple-v3`, `mpe/simple_adversary-v3`, `mpe/simple_crypto-v4`, `mpe/simple_formation-v2`, `mpe/simple_line-v2`, `mpe/simple_push-v3`, `mpe/simple_reference-v3`, `mpe/simple_speaker_listener-v4`, `mpe/simple_spread-v4`, `mpe/simple_tag-v4`, `mpe/simple_world_comm-v3`.
 - Import `pettingzoo` and call `pettingzoo.make("parallel", "mpe/simple_spread-v4", N=3, max_cycles=25)`. Use `"aec"` for one agent at a time.
 - Actions are discrete by default (move in the four cardinal directions, do nothing, and communicate where supported); pass `continuous_actions=True` for continuous actions. Episodes end after `max_cycles` steps (25 by default).
 
