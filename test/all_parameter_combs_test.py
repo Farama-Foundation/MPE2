@@ -341,6 +341,19 @@ def test_pettingzoo_make(env_id, api):
         env.close()
 
 
+@pytest.mark.parametrize("api", ["aec", "parallel"])
+def test_envs_keep_their_names(api):
+    envs = {env_id: pettingzoo.make(api, env_id) for env_id in all_envs}
+    try:
+        for env_id, env in envs.items():
+            name = env_id.split("/")[1].replace("-v", "_v")
+            assert env.metadata["name"] == name
+            assert str(env.unwrapped) == name
+    finally:
+        for env in envs.values():
+            env.close()
+
+
 @pytest.mark.parametrize("env_id", all_envs)
 def test_registry_only(env_id):
     name, version = env_id.split("/")[1].split("-v")
