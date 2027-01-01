@@ -315,7 +315,8 @@ class SimpleEnv(AECEnv):
         self._cumulative_rewards[cur_agent] = 0
         self._accumulate_rewards()
 
-        if self.render_mode == "human":
+        # The world only changes after all agents have acted.
+        if self.render_mode == "human" and next_idx == 0:
             self.render()
 
     def enable_render(self, mode: str = "human") -> None:
