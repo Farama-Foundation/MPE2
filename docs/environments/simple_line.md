@@ -29,8 +29,12 @@ The task is adapted from the <a href='https://github.com/sumitsk/marl_transfer/t
 N agents must arrange themselves in a line between two landmarks. At reset, the
 two landmarks are placed at a fixed separation in a random direction; the ideal
 agent positions are evenly spaced along that line. Agents are assigned to target
-positions via bipartite matching (Hungarian algorithm). The shared reward is the
-negative mean distance from assigned positions, clipped to [0, 2].
+positions via bipartite matching (Hungarian algorithm).
+
+Each agent's distance to its assigned target is clipped to [0, 2] before
+averaging. All agents receive the negative of this average, so the shared reward
+ranges from -2 to 0. For example, distances of 0, 0, 0, and 3 give each agent a
+reward of -0.5.
 
 Agent observations: `[self_vel, self_pos, landmark_0_rel_pos, landmark_1_rel_pos]`
 

@@ -19,8 +19,12 @@ This environment is part of the <a href='https://mpe2.farama.org/mpe2/'>MPE2 env
 N agents must arrange themselves in a circle of radius 0.5 around a central landmark.
 At each step the ideal circular positions are anchored to the agent with the smallest
 angle from horizontal, and agents are assigned to positions via bipartite matching
-(Hungarian algorithm). The shared reward is the negative mean distance from assigned
-target positions, clipped to [0, 2].
+(Hungarian algorithm).
+
+Each agent's distance to its assigned target is clipped to [0, 2] before
+averaging. All agents receive the negative of this average, so the shared reward
+ranges from -2 to 0. For example, distances of 0, 0, 0, and 3 give each agent a
+reward of -0.5.
 
 Agent observations: `[self_vel, self_pos, landmark_rel_pos]`
 
