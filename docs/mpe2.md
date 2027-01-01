@@ -30,7 +30,7 @@ Collect Treasure, Simple Formation, Simple Line, Simple Reference, Simple Speake
 
 ## Termination
 
-The game terminates after the number of cycles specified by the `max_cycles` environment argument is executed. The default for all environments is 25 cycles, as in the original OpenAI source code.
+The episode is truncated when it reaches `max_cycles`. The default for all environments is 25 cycles, as in the original OpenAI source code.
 
 ## Observation Space
 
@@ -59,12 +59,18 @@ Note: [OpenAI's MPE](https://github.com/openai/multiagent-particle-envs) uses co
 
 Discrete action space (Default):
 
-The action space is a discrete action space representing the combinations of movements and communications an agent can perform. Agents that can move can choose between the 4 cardinal directions or do nothing. Agents that can communicate choose between 2 and 10 environment-dependent communication options, which broadcast a message to all agents that can hear it.
+The action space is a discrete action space representing the combinations of movements and communications an agent can perform. Agents that can move can choose between the 4 cardinal directions or do nothing. Agents that can communicate choose between 3 and 10 environment-dependent communication options, which broadcast a message to all agents that can hear it.
 
 Continuous action space (Set by continuous_actions=True):
 
 The action space is a continuous action space representing the movements and communication an agent can perform. Agents that can move can input a velocity between 0.0 and 1.0 in each of the four cardinal directions, where opposing velocities e.g. left and right are summed together. Agents that can communicate can output a continuous value over each communication channel in the environment which they have access to.
 
+## Benchmark Data
+
+Set `benchmark_data=True` to get extra metrics about each agent in `infos[agent]["benchmark_data"]`
+after every cycle, for example the number of collisions in Simple Tag. Simple, Simple Formation,
+Simple Line, Simple Push, and Simple Reference do not define any metrics and return an empty dictionary.
+
 ## Rendering
 
-Rendering displays the scene in a window that automatically grows if agents wander beyond its border. Communication is rendered at the bottom of the scene. The `render()` method also returns the pixel map of the rendered area.
+Rendering displays the scene in a window that automatically grows if agents wander beyond its border. Communication is rendered at the bottom of the scene. With `render_mode="rgb_array"`, the `render()` method returns the pixel map of the rendered area instead.
