@@ -10,6 +10,9 @@ if TYPE_CHECKING:
 
 
 class BaseScenario(ABC):  # defines scenario upon which the world is built
+    # Current curriculum stage for scenarios that support curriculum learning.
+    curriculum_stage: int = 0
+
     @abstractmethod
     def make_world(self, *args: Any, **kwargs: Any) -> World:
         """Create elements of the world."""
@@ -40,15 +43,6 @@ class BaseScenario(ABC):  # defines scenario upon which the world is built
 
     def post_step(self, world: World) -> None:
         """Run optional scenario logic after physics and before reward computation."""
-        return
-
-    @property
-    def curriculum_stage(self) -> int:
-        """Current curriculum stage for scenarios that support curriculum learning."""
-        return 0
-
-    @curriculum_stage.setter
-    def curriculum_stage(self, stage: int) -> None:
         return
 
     def advance_curriculum(self) -> None:
