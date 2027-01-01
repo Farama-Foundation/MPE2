@@ -387,6 +387,26 @@ def test_seeded_render_is_deterministic():
         env_b.close()
 
 
+@pytest.mark.parametrize("api", ["aec", "parallel"])
+def test_human_mode_renders_once_per_cycle(api, monkeypatch):
+    env = pettingzoo.make(api, "mpe/simple_spread-v4", render_mode="human")
+    env.reset(seed=0)
+    rendered_steps = []
+    monkeypatch.setattr(
+        env.unwrapped, "render", lambda: rendered_steps.append(env.unwrapped.steps)
+    )
+
+    for _ in range(3):
+        if api == "parallel":
+            env.step({agent: 0 for agent in env.agents})
+        else:
+            for _ in env.agents:
+                env.step(0)
+
+    assert rendered_steps == [1, 2, 3]
+    env.close()
+
+
 @pytest.mark.parametrize(
     "env_id",
     ["mpe/collect_treasure-v1", "mpe/simple_reference-v3", "mpe/simple_spread-v4"],
